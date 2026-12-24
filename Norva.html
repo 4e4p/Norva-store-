@@ -3,246 +3,311 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Norva Store — Instant Digital Goods</title>
-<meta name="theme-color" content="#03060f">
+<title>Norva Store — Premium Stock & Instant Tickets</title>
+<meta name="theme-color" content="#040812">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#03060f;--pn:rgba(10,18,38,.84);--ln:rgba(92,164,255,.2);--ln2:rgba(108,190,255,.5);--bl:#2b8cff;--b2:#6cc4ff;--cy:#3ee6ff;--tx:#f0f6ff;--mu:#8ea3c6;--dm:#5a7096;--gr:#3ed67a;--r:16px}
+:root{
+  --bg:#040812;--panel:#0B1224;--panel2:#101A33;
+  --line:rgba(92,164,255,.2);--line2:rgba(108,190,255,.48);
+  --blue:#2B8CFF;--blue2:#63BEFF;--cyan:#3EE6FF;--silver:#E7F1FF;
+  --text:#F2F7FF;--muted:#8EA3C6;--green:#3ED67A;--dc:#5865F2;--r:18px;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-body{margin:0;background:var(--bg);color:var(--tx);font:14.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font:14.5px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(60% 38% at 50% 0%,rgba(43,140,255,.22),transparent 70%),
+    radial-gradient(30% 28% at 86% 14%,rgba(62,230,255,.09),transparent 70%);
+}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button,input,select{font-family:inherit}
 .hide{display:none!important}
-.w{width:min(1160px,100% - 28px);margin:auto}
-::-webkit-scrollbar{width:6px;height:6px}
-::-webkit-scrollbar-thumb{background:#1b315c;border-radius:9px}
+.wrap{width:min(1180px,100% - 28px);margin:auto}
 
-/* top + nav */
-.top{background:#02050c;border-bottom:1px solid var(--ln);font-size:11.5px;color:var(--mu)}
-.top .w{display:flex;justify-content:space-between;gap:10px;padding:7px 0;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-.top b{color:var(--cy)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 9px var(--gr);margin-right:5px}
-header{position:sticky;top:0;z-index:60;background:rgba(3,6,15,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
-.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
-.br{display:flex;align-items:center;gap:10px}
-.br-p{width:40px;height:40px;border-radius:50%;overflow:hidden;border:1.5px solid var(--bl);background:#060b16;display:grid;place-items:center;box-shadow:0 0 16px rgba(43,140,255,.45)}
-.br-p img,.br-p svg{width:100%;height:100%;object-fit:cover}
-.br b{font:700 18px Space Grotesk,sans-serif;background:linear-gradient(180deg,#fff,#a8d4ff 65%,#3896ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.br small{display:block;font-size:10px;color:var(--mu);letter-spacing:.04em}
-.nv{display:flex;align-items:center;gap:18px}
-.nv a{font-size:13px;color:var(--mu);font-weight:500}
-.nv a:hover{color:#fff}
-.cta{background:linear-gradient(180deg,#4db8ff,#1875db);color:#030812!important;font:700 13px Space Grotesk,sans-serif!important;padding:8px 14px;border-radius:9px;box-shadow:0 5px 18px rgba(43,140,255,.38)}
-@media(max-width:800px){.nv a:not(.cta){display:none}}
+.ticker{
+  background:linear-gradient(90deg,#071226,#0E244A,#071226);
+  border-bottom:1px solid var(--line);font-size:11.5px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--blue2);
+  padding:8px 14px;text-align:center;
+}
+header{
+  position:sticky;top:0;z-index:60;height:68px;
+  background:rgba(4,8,18,.88);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.hin{height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
+.bico{
+  width:44px;height:44px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+  background:#060B16;border:1.5px solid var(--blue);display:grid;place-items:center;
+  box-shadow:0 0 18px rgba(43,140,255,.48);
+}
+.bico img,.bico svg{width:100%;height:100%;object-fit:cover}
+.bname{
+  font:900 1.35rem Outfit,sans-serif;letter-spacing:.01em;white-space:nowrap;
+  background:linear-gradient(180deg,#FFFFFF 15%,#BFE0FF 55%,#3896FF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.nav-links{display:none;gap:24px;font-size:.9rem;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--cyan)}
+@media(min-width:880px){.nav-links{display:flex}}
+.blue-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(180deg,#56BEFF,#1875DB);color:#030812;
+  font:800 .9rem Inter,sans-serif;padding:11px 18px;border-radius:11px;
+  white-space:nowrap;box-shadow:0 6px 22px rgba(43,140,255,.4),inset 0 1px 0 rgba(255,255,255,.4);
+  border:1px solid rgba(170,225,255,.45);cursor:pointer;transition:.15s;
+}
+.blue-btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
 
-/* hero */
-.hero{position:relative;overflow:hidden;min-height:82svh;display:flex;align-items:center;padding:40px 0 54px;text-align:center}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(48% 42% at 50% 10%,rgba(43,140,255,.3),transparent 70%),radial-gradient(32% 32% at 82% 25%,rgba(62,230,255,.12),transparent 70%)}
-.hero::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-8%;height:44%;pointer-events:none;opacity:.45;background:repeating-linear-gradient(90deg,rgba(92,164,255,.22) 0 1px,transparent 1px 64px),repeating-linear-gradient(0deg,rgba(92,164,255,.22) 0 1px,transparent 1px 64px);transform:perspective(440px) rotateX(66deg);-webkit-mask-image:linear-gradient(to top,#000 5%,transparent 88%)}
-.hc{position:relative;z-index:2;max-width:860px;margin:auto}
-.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border-radius:99px;background:rgba(43,140,255,.12);border:1px solid var(--ln2);color:var(--b2);font:600 11px Space Grotesk,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--gr);box-shadow:0 0 9px var(--gr)}
-.stage{position:relative;width:140px;height:140px;margin:0 auto 16px;display:grid;place-items:center}
-.stage::before{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(108,196,255,.45);animation:sp 22s linear infinite}
-.stage::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid rgba(43,140,255,.45);box-shadow:0 0 38px rgba(43,140,255,.5)}
-@keyframes sp{to{transform:rotate(360deg)}}
-.stage img,.stage svg{position:relative;z-index:2;width:124px;height:124px;border-radius:50%;object-fit:cover;border:2px solid var(--bl);animation:fl 5s ease-in-out infinite}
-@keyframes fl{50%{transform:translateY(-8px)}}
-.hero h1{font:700 clamp(2.5rem,7vw,4.6rem)/.94 Space Grotesk,sans-serif;letter-spacing:-.03em;margin:0 0 14px;background:linear-gradient(180deg,#fff 15%,#bfe0ff 58%,#3896ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{color:#a3b8da;font-size:clamp(14px,1.7vw,17px);max-width:54ch;margin:0 auto 24px}
-.acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:22px}
-.btn{display:inline-flex;align-items:center;gap:7px;font:700 14px Space Grotesk,sans-serif;padding:12px 22px;border-radius:11px;border:0;cursor:pointer}
-.btn.p{background:linear-gradient(180deg,#55beff,#1875db);color:#030812;box-shadow:0 8px 26px rgba(43,140,255,.42)}
-.btn.g{background:rgba(10,20,42,.82);color:#e6f2ff;border:1px solid var(--ln2)}
-.hstat{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font-size:12px;color:var(--mu);padding:12px 16px;border-radius:14px;background:rgba(7,14,30,.7);border:1px solid var(--ln);max-width:720px;margin:auto}
-.hstat b{color:#fff}
+.hero{position:relative;overflow:hidden;padding:clamp(34px,6vw,68px) 0 60px}
+.hero::before{
+  content:"";position:absolute;inset:-20% -10% auto -10%;height:680px;pointer-events:none;
+  background:
+    radial-gradient(45% 45% at 50% 25%,rgba(43,140,255,.28),transparent 70%),
+    radial-gradient(30% 40% at 82% 12%,rgba(62,230,255,.12),transparent 70%);
+}
+.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:920px){.hgrid{grid-template-columns:1.05fr .95fr;gap:36px}}
+.live{
+  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;
+  background:rgba(43,140,255,.12);border:1px solid var(--line2);color:var(--blue2);
+  font-size:.75rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px;
+}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);display:block;animation:pu 1.8s infinite}
+@keyframes pu{50%{opacity:.35}}
+.hero h1{font:900 clamp(2.6rem,7.6vw,4.7rem)/.94 Outfit,sans-serif;letter-spacing:-.03em;margin:0 0 18px}
+.hero h1 span{
+  background:linear-gradient(180deg,#FFFFFF 10%,#C4E4FF 52%,#3896FF 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 22px rgba(43,140,255,.32));
+}
+.hero p{color:#A3B8DA;font-size:clamp(.98rem,1.5vw,1.1rem);max-width:46ch;margin:0 0 26px}
+.hacts{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:20px}
+.dark-btn{
+  display:inline-flex;align-items:center;gap:8px;background:rgba(10,20,42,.82);color:var(--text);
+  border:1px solid var(--line2);font:800 .92rem Inter,sans-serif;padding:12px 20px;border-radius:11px;cursor:pointer;
+}
+.dark-btn:hover{border-color:var(--cyan);color:#fff}
+.scue{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hemb{position:relative;display:flex;justify-content:center;align-items:center;min-height:260px}
+.hemb-glow{
+  position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,rgba(43,140,255,.48),transparent 68%);
+  filter:blur(24px);animation:gp 4s infinite;
+}
+@keyframes gp{50%{transform:scale(1.07);opacity:1}}
+.hemb img,.hemb svg{
+  position:relative;z-index:1;width:min(100%,390px);aspect-ratio:1;object-fit:contain;
+  border-radius:50%;filter:drop-shadow(0 22px 46px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(43,140,255,.35));
+  animation:flt 5.5s ease-in-out infinite;
+}
+@keyframes flt{50%{transform:translateY(-10px)}}
+@media(max-width:899px){.hemb{min-height:210px;order:2}.hemb img,.hemb svg{width:min(64vw,250px)}}
+  .sec{padding:38px 0}
+.shead{margin-bottom:18px}
+.kick{color:var(--blue2);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.shead h2{font:900 clamp(1.7rem,4vw,2.5rem) Outfit,sans-serif;letter-spacing:-.02em;margin:4px 0 0}
+.shead p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
 
-/* sections */
-.sec{padding:28px 0}
-.shead{margin-bottom:16px}
-.kick{color:var(--b2);font:700 11px Space Grotesk,sans-serif;letter-spacing:.14em;text-transform:uppercase}
-.shead h2{font:700 clamp(1.5rem,3.6vw,2.1rem) Space Grotesk,sans-serif;letter-spacing:-.02em;margin:4px 0 0}
-.shead p{margin:4px 0 0;color:var(--mu);font-size:12.5px}
-
-/* payments */
-.ppanel{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:20px 16px;display:flex;flex-direction:column;gap:20px}
-.ptitle{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:700 12.5px Space Grotesk,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#cfe4ff}
-.ptitle em{font-style:normal;font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(43,140,255,.14);border:1px solid var(--ln2);color:var(--b2)}
+.pay-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 16px;display:flex;flex-direction:column;gap:20px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.ptitle{display:flex;align-items:center;gap:8px;font:800 12px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin-bottom:12px}
+.ptitle em{font-style:normal;font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(43,140,255,.14);border:1px solid var(--line2);color:var(--blue2)}
 .pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media(min-width:820px){.pgrid{grid-template-columns:repeat(8,minmax(0,1fr))}}
-.pcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:10px 5px;border-radius:12px;background:rgba(4,9,20,.72);border:1px solid rgba(92,164,255,.16);transition:.18s}
-.pcard:hover{transform:translateY(-3px);border-color:var(--ln2);background:rgba(11,22,46,.92)}
-.pico{width:52px;height:52px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(43,140,255,.22),rgba(4,8,18,.92) 76%);border:1px solid rgba(108,190,255,.35);display:grid;place-items:center}
+.pcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:11px 5px;border-radius:13px;background:rgba(4,9,20,.75);border:1px solid rgba(92,164,255,.18);transition:.16s}
+.pcard:hover{transform:translateY(-3px);border-color:var(--line2);background:rgba(11,22,46,.94)}
+.pico{width:54px;height:54px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 35%,rgba(43,140,255,.26),#040812 78%);border:1px solid rgba(108,190,255,.4);display:grid;place-items:center}
 .pico img{width:100%;height:100%;object-fit:contain;padding:6px}
-.pn{font-size:11.5px;font-weight:600;color:#eef5ff;line-height:1.2}
-.ps{font-size:10px;color:var(--mu)}
+.pn{font-size:11.5px;font-weight:700;color:#F2F7FF}
+.ps{font-size:10px;color:var(--muted)}
 
-/* layout + stock */
-.lay{display:grid;grid-template-columns:1fr;gap:18px}
-@media(min-width:960px){.lay{grid-template-columns:minmax(0,1fr) 270px;align-items:start}}
-.side{display:flex;flex-direction:column;gap:12px}
-@media(min-width:960px){.side{position:sticky;top:76px}}
-.cbar{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin-bottom:10px;scrollbar-width:none}
-.cbar::-webkit-scrollbar{display:none}
-.cbtn{flex:0 0 auto;background:var(--pn);border:1px solid var(--ln);color:#a9bbd9;font:600 12.5px Space Grotesk,sans-serif;padding:8px 13px;border-radius:10px;cursor:pointer}
-.cbtn.on{background:linear-gradient(180deg,#3da7ff,#1568cb);color:#030812;border-color:transparent}
-.tbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
-.tbar input,.tbar select{height:36px;background:var(--pn);border:1px solid var(--ln);border-radius:9px;color:var(--tx);font-size:12.5px;padding:0 10px;outline:none}
-.tbar input{flex:1;min-width:150px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
-@media(max-width:620px){.grid{grid-template-columns:1fr}}
-.card{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:9px;transition:.18s}
-.card:hover{border-color:var(--ln2);transform:translateY(-2px);background:rgba(12,22,46,.94)}
-.ctop{display:flex;align-items:flex-start;gap:10px}
-.cico{width:44px;height:44px;border-radius:11px;background:#040914;border:1px solid var(--ln);display:grid;place-items:center;padding:7px;flex:0 0 auto}
-.cico img{width:100%;height:100%;object-fit:contain}
-.cey{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--b2)}
-.card h3{font:700 14.5px Space Grotesk,sans-serif;margin:2px 0 0;color:#f6faff}
-.stk{font-size:10px;font-weight:700;color:var(--gr);background:rgba(62,214,122,.1);border:1px solid rgba(62,214,122,.28);padding:2px 7px;border-radius:99px;white-space:nowrap}
-.cdesc{margin:0;font-size:12px;color:var(--mu)}
-.tw{display:flex;gap:5px;overflow-x:auto;padding:2px 0 5px;scrollbar-width:thin}
-.tier{flex:0 0 auto;background:#050a15;border:1px solid rgba(92,164,255,.2);color:#c7d9f5;font-size:11px;font-weight:600;padding:5px 8px;border-radius:7px;cursor:pointer}
+.controls{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
+.sbox{position:relative}
+.sbox input{width:100%;height:46px;padding:0 14px 0 42px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:.92rem;outline:none}
+.sbox input:focus{border-color:var(--blue)}
+.sbox svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 15px;border-radius:99px;background:var(--panel);border:1px solid rgba(255,255,255,.1);color:var(--muted);font-weight:700;font-size:.82rem;cursor:pointer}
+.chip.on{background:linear-gradient(180deg,#56BEFF,#1875DB);color:#030812;border-color:transparent;box-shadow:0 4px 16px rgba(43,140,255,.35)}
+.chip .n{font-size:10.5px;padding:1px 6px;border-radius:99px;background:rgba(255,255,255,.12)}
+.chip.on .n{background:rgba(0,0,0,.2)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--panel) 0%,#070D1C 100%);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px;transition:.18s}
+.card:hover{border-color:var(--line2);transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.cart-top{height:140px;border-radius:12px;background:radial-gradient(circle at 50% 40%,rgba(43,140,255,.16),#060B16 78%);border:1px solid rgba(92,164,255,.14);display:grid;place-items:center;padding:16px}
+.cart-top img{height:96px;max-width:72%;object-fit:contain;filter:drop-shadow(0 10px 22px rgba(0,0,0,.65))}
+.crow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cbadge{font-size:.65rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(43,140,255,.14);color:var(--blue2);border:1px solid rgba(108,190,255,.35)}
+.instock{font-size:.7rem;font-weight:700;color:var(--green);display:inline-flex;align-items:center;gap:5px}
+.instock i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:block}
+.card h3{font:800 1.12rem Outfit,sans-serif;margin:0;line-height:1.2}
+.card p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.4}
+.ctags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:.67rem;font-weight:600;color:#C7D9F5;background:rgba(92,164,255,.08);border:1px solid rgba(92,164,255,.16);padding:4px 8px;border-radius:6px}
+.tw{display:flex;gap:5px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:thin}
+.tier{flex:0 0 auto;background:#040914;border:1px solid rgba(92,164,255,.22);color:#C7D9F5;font-size:11px;font-weight:600;padding:5px 8px;border-radius:7px;cursor:pointer}
 .tier b{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#fff}
-.tier.on{background:rgba(43,140,255,.22);border-color:var(--bl);color:#fff}
-.tier.on b{color:var(--cy)}
-.cfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:9px;border-top:1px solid var(--ln);margin-top:auto}
-.pr{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:var(--cy)}
-.add{background:linear-gradient(180deg,#4db8ff,#1572d6);color:#030812;border:0;border-radius:9px;font:700 12.5px Space Grotesk,sans-serif;padding:8px 12px;cursor:pointer}
-.scard{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r);padding:14px}
-.scard h4{margin:0 0 8px;font:700 13.5px Space Grotesk,sans-serif;color:#c8e0ff}
-.scard ol{margin:0;padding:0 0 0 16px;font-size:12px;color:var(--mu);line-height:1.5}
-.scard li b{color:var(--tx)}
-.log{display:flex;flex-direction:column;gap:6px;font-size:11.5px;color:var(--mu)}
-.log time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dm);margin-right:5px}
-.log b{color:var(--tx)}
+.tier.on{background:rgba(43,140,255,.24);border-color:var(--blue);color:#fff}
+.tier.on b{color:var(--cyan)}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);margin-top:auto}
+.price{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--cyan)}
+.order-btn{background:linear-gradient(180deg,#56BEFF,#1875DB);color:#030812;border:0;border-radius:9px;font-weight:800;font-size:.8rem;padding:8px 14px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(43,140,255,.3)}
 
-/* vouches */
-.vwrap{background:var(--pn);border:1px solid var(--ln);border-radius:20px;overflow:hidden}
-.vbar{display:flex;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--ln);background:rgba(5,11,24,.85);font:700 14px Space Grotesk,sans-serif}
-.vbar span{font:500 11.5px Inter,sans-serif;color:var(--mu)}
-.vfeed{padding:8px 12px 14px;display:flex;flex-direction:column;gap:8px}
-.vdate{display:flex;align-items:center;gap:8px;font:600 10.5px 'JetBrains Mono',monospace;color:var(--dm);margin:6px 2px 2px}
-.vdate::before,.vdate::after{content:"";height:1px;flex:1;background:var(--ln)}
+.vwrap{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+.vbar{display:flex;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);background:#080F20;font:800 14px Outfit,sans-serif}
+.vbar span{font:500 11.5px Inter,sans-serif;color:var(--muted)}
+.vfeed{padding:10px 14px 16px;display:flex;flex-direction:column;gap:8px}
+.vdate{display:flex;align-items:center;gap:8px;font:600 10.5px 'JetBrains Mono',monospace;color:var(--muted);margin:6px 2px 2px}
+.vdate::before,.vdate::after{content:"";height:1px;flex:1;background:var(--line)}
 .vmsg{display:grid;grid-template-columns:38px 1fr;gap:10px;padding:8px 10px;border-radius:10px}
 .vmsg:hover{background:rgba(43,140,255,.06)}
-.vav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:700 14px Space Grotesk,sans-serif;color:#fff}
+.vav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 14px Outfit,sans-serif;color:#fff}
 .vu{font-weight:700;font-size:13.5px}
-.vt{font:500 10.5px 'JetBrains Mono',monospace;color:var(--dm);margin-left:6px}
+.vt{font:500 10.5px 'JetBrains Mono',monospace;color:var(--muted);margin-left:6px}
 .vtag{font-size:9.5px;font-weight:700;padding:1px 5px;border-radius:4px;margin-left:5px}
 .vtag.f{background:rgba(240,98,98,.16);color:#ff8a8a;border:1px solid rgba(240,98,98,.35)}
 .vtag.g{background:rgba(168,85,247,.16);color:#c99aff;border:1px solid rgba(168,85,247,.35)}
-.vtxt{margin:3px 0 6px;font-size:13px;color:#e6eefc;white-space:pre-line}
+.vtxt{margin:3px 0 6px;font-size:13px;color:#E6EEFC;white-space:pre-line}
 .vrx{display:flex;gap:5px;flex-wrap:wrap}
-.vr{font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;background:rgba(43,140,255,.12);border:1px solid rgba(108,196,255,.35);color:#cfe6ff}
-.vatt{display:inline-flex;align-items:center;gap:10px;margin:4px 0 6px;padding:10px 12px;border-radius:9px;background:linear-gradient(135deg,#241004,#ff9d00 45%,#12100e 80%);border:1px solid var(--ln)}
-.vatt b{width:36px;height:36px;border-radius:50%;background:#0b0c10;border:2px solid #ff8a00;display:grid;place-items:center;color:#ffb347;font-size:12px}
-.vatt small{display:block;color:#ffd9a8;font-size:10.5px}
+.vr{font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;background:rgba(43,140,255,.12);border:1px solid rgba(108,196,255,.35);color:#CFE6FF}
 
-/* faq + footer */
-details{background:var(--pn);border:1px solid var(--ln);border-radius:11px;padding:12px 14px;margin-bottom:8px}
-summary{cursor:pointer;font:600 13px Space Grotesk,sans-serif;list-style:none;display:flex;justify-content:space-between}
-summary::after{content:"+";color:var(--cy)}
+details{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:8px}
+summary{cursor:pointer;font:700 13px Outfit,sans-serif;list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";color:var(--cyan)}
 details[open] summary::after{content:"−"}
-details p{margin:8px 0 0;font-size:12px;color:var(--mu)}
-footer{border-top:1px solid var(--ln);padding:18px 0 26px;font-size:11.5px;color:var(--dm)}
+details p{margin:8px 0 0;font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:18px 0 86px;font-size:11.5px;color:var(--muted)}
 .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
-.foot a{color:var(--b2);font-weight:600}
+.foot a{color:var(--blue2)}
 
-/* tray + modal + toast */
-.tray{position:fixed;left:10px;right:10px;bottom:10px;z-index:80;display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(10,21,44,.96);border:1px solid var(--ln2);border-radius:13px;padding:10px 13px;box-shadow:0 14px 38px rgba(0,0,0,.75);transform:translateY(130%);transition:.22s}
-.tray.on{transform:translateY(0)}
-@media(min-width:760px){.tray{left:auto;right:20px;bottom:20px;width:330px}}
-.tray b{font-size:11.5px;color:var(--mu);display:block}
-.tray span{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--cy)}
-.modal{position:fixed;inset:0;z-index:100;background:rgba(1,4,12,.82);display:none;align-items:center;justify-content:center;padding:12px}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(4,8,18,.95);border-top:1px solid var(--line2);backdrop-filter:blur(12px)}
+@media(min-width:880px){.mbar{display:none}}
+.mbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:12px;font-weight:800;font-size:.92rem}
+.mbar .dc{background:var(--dc);color:#fff}
+.mbar .tk{background:linear-gradient(180deg,#56BEFF,#1875DB);color:#030812}
+
+.modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:12px}
 .modal.on{display:flex}
-.sheet{width:min(440px,100%);max-height:88vh;overflow:auto;background:#081226;border:1px solid var(--ln2);border-radius:16px;padding:18px;position:relative}
-.sx{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--mu);font-size:22px;cursor:pointer}
-.tline{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#040914;border:1px solid var(--ln);border-radius:9px;padding:8px 10px;margin-bottom:6px;font-size:12.5px}
-.tline small{display:block;font-size:11px;color:var(--mu)}
-.tline .p{font-family:'JetBrains Mono',monospace;color:var(--cy);font-weight:700}
-.qbtn{width:22px;height:22px;border-radius:5px;background:#0d1d38;border:1px solid var(--ln);color:#fff;cursor:pointer}
-.fld{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--mu);margin:8px 0}
-.fld input,.fld select{background:#040914;border:1px solid var(--ln);border-radius:8px;color:var(--tx);font-size:12.5px;padding:8px;outline:none}
-.bmain{width:100%;background:linear-gradient(180deg,#4db8ff,#1572d6);color:#030812;border:0;border-radius:9px;font:700 13.5px Space Grotesk,sans-serif;padding:11px;cursor:pointer}
-.toast{position:fixed;left:50%;bottom:80px;transform:translate(-50%,12px);z-index:150;background:#0d1f3d;border:1px solid var(--cy);color:#fff;font-size:12px;font-weight:600;padding:9px 14px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s}
+.sheet{width:min(440px,100%);max-height:88vh;overflow:auto;background:#0B1428;border:1px solid var(--line2);border-radius:16px;padding:18px;position:relative;box-shadow:0 24px 70px rgba(0,0,0,.8)}
+.sx{position:absolute;top:10px;right:12px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.tline{display:flex;justify-content:space-between;gap:8px;align-items:center;background:#040914;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:6px;font-size:12.5px}
+.tline small{display:block;font-size:11px;color:var(--muted)}
+.qbtn{width:22px;height:22px;border-radius:5px;background:#0D1D38;border:1px solid var(--line);color:#fff;cursor:pointer}
+.fld{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted);margin:8px 0}
+.fld input,.fld select{background:#040914;border:1px solid var(--line);border-radius:8px;color:var(--text);font-size:12.5px;padding:9px;outline:none}
+.toast{position:fixed;left:50%;bottom:78px;transform:translate(-50%,12px);z-index:150;background:#0D1F3D;border:1px solid var(--cyan);color:#fff;font-size:12px;font-weight:700;padding:9px 15px;border-radius:9px;opacity:0;pointer-events:none;transition:.2s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 
-<div class="top"><div class="w"><div><span class="dot"></span><b>STORE ONLINE</b> · Instant delivery · 24/7 tickets</div><div>Discord: <b>discord.gg/fbbpq542xf</b></div></div></div>
+<div class="ticker">⚡ Instant delivery • Fully stocked • 24/7 ticket support</div>
 
-<header><div class="w hd">
-  <a class="br" href="#top">
-    <span class="br-p"><img class="pfp hide" alt="Norva"><svg class="pfp hide" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#0b1c38" stroke="#2b9aff" stroke-width="4"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="900" font-size="42" fill="#fff">N</text></svg></span>
-    <span><b>Norva Store</b><small>instant digital goods</small></span>
-  </a>
-  <nav class="nv">
-    <a href="#payments">Payments</a><a href="#stock">Stock</a><a href="#vouches">Vouches</a><a href="#faq">FAQ</a>
-    <a class="cta" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">Open Ticket</a>
-  </nav>
-</div></header>
-
-<section class="hero" id="top"><div class="w"><div class="hc">
-  <div class="pill"><i></i> Verified Store · 24/7 Tickets</div>
-  <div class="stage"><img class="pfp hide" alt="Norva"><svg class="pfp hide" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#0b1c38" stroke="#2b9aff" stroke-width="4"/><text x="60" y="72" text-anchor="middle" font-family="Space Grotesk,Arial" font-weight="900" font-size="42" fill="#fff">N</text></svg></div>
-  <h1>NORVA STORE</h1>
-  <p>Discord boosting, custom bots, gift cards, games and VPNs. Real stock, transparent prices and instant delivery through one Discord ticket.</p>
-  <div class="acts">
-    <a class="btn p" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">⚡ Open Discord Ticket</a>
-    <a class="btn g" href="#stock">Browse Stock &amp; Prices</a>
+<header>
+  <div class="wrap hin">
+    <a class="brand" href="#top">
+      <span class="bico">
+        <img class="pfp hide" alt="Norva Logo">
+        <svg class="pfp hide" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#0B1C38" stroke="#2B9AFF" stroke-width="4"/><text x="60" y="72" text-anchor="middle" font-family="Outfit,Arial" font-weight="900" font-size="40" fill="#fff">N</text></svg>
+      </span>
+      <span class="bname">NORVA STORE</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#payments">Payments</a>
+      <a href="#stock">Stock</a>
+      <a href="#vouches">Vouches</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="blue-btn" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">Open Ticket</a>
   </div>
-  <div class="hstat"><span><b>100%</b> vouched</span><span><b>Instant</b> delivery</span><span>Pay: <b>8 Cryptos + Gift Cards</b></span><span>Support <b>24/7</b></span></div>
-</div></div></section>
+</header>
 
-<section class="sec" id="payments"><div class="w">
-  <div class="shead"><span class="kick">Accepted Payments</span><h2>Payment Methods</h2><p>Transparent icons with names underneath.</p></div>
-  <div class="ppanel">
-    <div><div class="ptitle">Cryptocurrency <em>8 Coins</em></div><div class="pgrid" id="cGrid"></div></div>
-    <div><div class="ptitle">Gift Cards <em>All Cards</em></div><div class="pgrid" id="gGrid"></div></div>
+<section class="hero" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <div class="live"><i></i> Restocked &amp; live</div>
+      <h1>Premium stock.<br><span>Instant tickets.</span></h1>
+      <p>Discord boosting, gift cards, games and VPNs — all stocked and delivered through one fast ticket in Norva Store.</p>
+      <div class="hacts">
+        <a class="blue-btn" style="padding:13px 22px;font-size:1rem" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">⚡ Open a ticket</a>
+        <a class="dark-btn" href="#stock">Browse stock</a>
+      </div>
+      <a class="scue" href="#stock">Scroll to explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></a>
+    </div>
+    <div class="hemb">
+      <div class="hemb-glow"></div>
+      <img class="pfp hide" alt="Norva Store Blue Crown Logo">
+      <svg class="pfp hide" viewBox="0 0 420 420">
+        <circle cx="210" cy="200" r="176" fill="#060D1C" stroke="#2B9AFF" stroke-width="6"/>
+        <text x="210" y="215" text-anchor="middle" font-family="Outfit,Arial" font-weight="900" font-size="68" fill="#CFE6FF">NORVA</text>
+        <text x="210" y="262" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="32" fill="#3896FF">STORE</text>
+      </svg>
+    </div>
   </div>
-</div></section>
+</section>
+<section class="sec" id="payments">
+  <div class="wrap">
+    <div class="shead"><span class="kick">Accepted Payments</span><h2>Payment Methods</h2><p>Cryptocurrency &amp; Gift Cards — clean transparent logos with names underneath.</p></div>
+    <div class="pay-box">
+      <div><div class="ptitle">Cryptocurrency <em>8 Coins</em></div><div class="pgrid" id="cGrid"></div></div>
+      <div><div class="ptitle">Gift Cards <em>All Cards</em></div><div class="pgrid" id="gGrid"></div></div>
+    </div>
+  </div>
+</section>
 
-<section class="sec" id="stock" style="padding-top:8px"><div class="w lay">
-  <div>
-    <div class="shead"><span class="kick">Live Inventory</span><h2>Stock &amp; Prices</h2></div>
-    <div class="cbar" id="cBar"></div>
-    <div class="tbar"><span id="sum" style="font-size:12px;color:var(--mu)"></span><input id="q" placeholder="Search stock..."><select id="srt"><option value="pop">Popular</option><option value="low">Price ↑</option><option value="high">Price ↓</option></select></div>
+<section class="sec" id="stock" style="padding-top:10px">
+  <div class="wrap">
+    <div class="shead"><span class="kick">Live Inventory</span><h2>Current Stock</h2><p>Every item below is stocked right now. Pick a pack and order in ticket.</p></div>
+    <div class="controls">
+      <label class="sbox">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search stock — Robux, Nord, boosts...">
+      </label>
+      <div class="chips" id="cBar"></div>
+    </div>
     <div class="grid" id="grid"></div>
   </div>
-  <aside class="side">
-    <div class="scard"><h4>How to order</h4><ol><li><b>Pick pack</b> — hit Add to Order</li><li><b>Generate ticket</b> — we copy your summary</li><li><b>Open ticket</b> — paste in Norva Discord</li></ol></div>
-    <div class="scard"><h4>Restock log</h4><div class="log">
-      <div><time>Now</time><b>New 500–30k tables</b> live</div>
-      <div><time>23:14</time><b>Discord Boosting</b> restocked</div>
-      <div><time>21:48</time><b>V-Bucks &amp; Robux</b> restocked</div>
-      <div><time>20:10</time><b>VPNs</b> $3.99 · Nord $4.99</div>
-      <div><time>18:33</time><b>GTA VI</b> $54.99</div>
-    </div></div>
-  </aside>
-</div></section>
+</section>
 
-<section class="sec" id="vouches" style="padding-top:8px"><div class="w">
-  <div class="shead"><span class="kick">Real Proof</span><h2>#✦ | Vouches</h2></div>
-  <div class="vwrap"><div class="vbar"><span># ✦ | Vouches</span><span>🔒 Verified buyers</span></div><div class="vfeed" id="vFeed"></div></div>
-</div></section>
+<section class="sec" id="vouches" style="padding-top:10px">
+  <div class="wrap">
+    <div class="shead"><span class="kick">Real Proof from Discord</span><h2>#✦ | Vouches</h2></div>
+    <div class="vwrap"><div class="vbar"><span># ✦ | Vouches</span><span>🔒 Verified buyers</span></div><div class="vfeed" id="vFeed"></div></div>
+  </div>
+</section>
 
-<section class="sec" id="faq" style="padding-top:8px"><div class="w">
-  <div class="shead"><span class="kick">Good to know</span><h2>Questions / FAQ</h2></div>
-  <details open><summary>How do I order?</summary><p>Pick a pack, click Add to Order, open the tray, enter your Discord username and generate the ticket message. Paste it in the Norva Store Discord ticket.</p></details>
-  <details><summary>What payments do you accept?</summary><p>BTC, LTC, ETH, SOL, TRX, BNB, XRP, DOGE and Gift Cards (Xbox, Netflix, Steam, PSN, Apple, Nintendo, V-Bucks, Roblox).</p></details>
+<section class="sec" id="faq" style="padding-top:10px">
+  <div class="wrap">
+    <div class="shead"><span class="kick">Good to know</span><h2>Questions / FAQ</h2></div>
+    <details open><summary>How do I order?</summary><p>Pick a pack, add to order, enter your Discord username and generate the ticket message. Paste it in the Norva Store Discord ticket.</p></details>
+    <details><summary>What payments do you accept?</summary><p>BTC, LTC, ETH, SOL, TRX, BNB, XRP, DOGE and Gift Cards (Xbox, Netflix, Steam, PSN, Apple, Nintendo, V-Bucks, Roblox).</p></details>
     <details><summary>How fast is delivery?</summary><p>Gift cards, games, bots &amp; VPNs 1–10 min after payment. Boosting depends on pack size.</p></details>
-  <details><summary>Is GTA VI and Steam Games in stock?</summary><p>Yes — GTA VI is $54.99 and Steam Games are stocked; Steam prices confirmed in ticket.</p></details>
-</div></section>
+    <details><summary>Is GTA VI and Steam Games in stock?</summary><p>Yes — GTA VI is $54.99 and Steam Games are stocked; Steam prices confirmed in ticket.</p></details>
+  </div>
+</section>
 
-<footer><div class="w foot"><span>© <span id="yr"></span> Norva Store · norva-store.com</span><a href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">discord.gg/fbbpq542xf</a></div></footer>
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="yr"></span> Norva Store · norva-store.com</span>
+    <a href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">discord.gg/fbbpq542xf</a>
+  </div>
+</footer>
 
-<div class="tray" id="tray"><div><b id="tCnt">0 items</b><span id="tSum">$0.00</span></div><button class="add" id="tOpen" type="button">View Order</button></div>
+<div class="mbar">
+  <a class="dc" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">Discord</a>
+  <a class="tk" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">Open Ticket ⚡</a>
+</div>
 
 <div class="modal" id="modal"><div class="sheet"><button class="sx" id="mx">×</button><div id="mBody"></div></div></div>
 <div class="toast" id="toast"></div>
@@ -254,13 +319,13 @@ const PFP='https://cdn.discordapp.com/attachments/1583505408084152320/1585618892
 const svg=s=>'data:image/svg+xml;utf8,'+encodeURIComponent(s);
 
 (function(){
-  const imgs=document.querySelectorAll('.pfp');
-  const tryUrls=[PFP,'norva-logo.png'];let i=0;
-  (function next(){
-    if(i>=tryUrls.length)return;
+  const imgs=document.querySelectorAll('.pfp'),u=[PFP,'norva-logo.png'];let i=0;
+  (function n(){
+    if(i>=u.length)return;
     const t=new Image();t.referrerPolicy='no-referrer';
-    t.onload=()=>imgs.forEach(x=>x.src=tryUrls[i]);
-    t.onerror=()=>{i++;next()};t.src=tryUrls[i];
+    t.onload=()=>imgs.forEach(x=>x.src=u[i]);
+    t.onerror=()=>{i++;n()};
+    t.src=u[i];
   })();
 })();
 
@@ -284,107 +349,115 @@ const GIFTS=[
  {n:'Fortnite V-Bucks',s:'Gift Card',u:'https://cdn.simpleicons.org/fortnite/5B8CFF'},
  {n:'Roblox / Robux',s:'Gift Card',u:'https://cdn.simpleicons.org/roblox/E2231A'}
 ];
-function payHTML(arr){
- return arr.map(p=>`<div class="pcard"><div class="pico"><img src="${p.u}" alt="${p.n}" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div><div class="pn">${p.n}</div><div class="ps">${p.s}</div></div>`).join('');
-}
-document.getElementById('cGrid').innerHTML=payHTML(CRYPTO);
-document.getElementById('gGrid').innerHTML=payHTML(GIFTS);
+const payH=a=>a.map(p=>`<div class="pcard"><div class="pico"><img src="${p.u}" alt="${p.n}" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div><div class="pn">${p.n}</div><div class="ps">${p.s}</div></div>`).join('');
+document.getElementById('cGrid').innerHTML=payH(CRYPTO);
+document.getElementById('gGrid').innerHTML=payH(GIFTS);
 
 const VOUCHES=[
  {d:'December 19, 2026',u:'! fedghost',c:'#00a8fc',tag:'☠️ Feds',tc:'f',t:'19/12/2026 03:20',m:"Guys norva store trusted 100%\ni bought nord vpn from them and good quality ngl, they deserve a vouch",rx:['💯 1','N 1']},
  {u:'⚡ GM',c:'#a855f7',tag:'⚡ GM',tc:'g',t:'19/12/2026 11:10',m:"Wallahi best store just bought 2y nordvpn and didn't scam",rx:['💯 2','N 2']},
  {d:'December 20, 2026',u:'Ali',c:'#3ee6ff',t:'20/12/2026 11:45',m:"the best server, 100% trusted, just bought fortnite vbucks - giftcard",rx:['💯 2']},
- {d:'December 21, 2026',u:'I JUsT azz',c:'#e879f9',t:'21/12/2026 01:28',m:"The best server ever just won a giveaway, twitch followers",att:'azz_ig',rx:[]}
+ {d:'December 21, 2026',u:'I JUsT azz',c:'#e879f9',t:'21/12/2026 01:28',m:"The best server ever just won a giveaway, twitch followers",rx:[]}
 ];
 document.getElementById('vFeed').innerHTML=VOUCHES.map(v=>`
  ${v.d?`<div class="vdate">${v.d}</div>`:''}
- <div class="vmsg">
-  <div class="vav" style="background:${v.c}">${v.u.replace(/[^A-Za-z0-9]/g,'')[0].toUpperCase()}</div>
-  <div>
-   <div><span class="vu" style="color:${v.c}">${v.u}</span>${v.tag?`<span class="vtag ${v.tc}">${v.tag}</span>`:''}<span class="vt">${v.t}</span></div>
-   <div class="vtxt">${v.m}</div>
-   ${v.att?`<div class="vatt"><b>az</b><div><strong>${v.att}</strong><small>Twitch followers winner</small></div></div>`:''}
-   <div class="vrx">${v.rx.map(r=>`<span class="vr">${r}</span>`).join('')}</div>
-  </div>
- </div>`).join('');
-
-const CATS=[['all','All Stock'],['boosting','Social Boosting'],['bots','Bot Dev'],['giftcards','Gift Cards'],['games','Games'],['vpn','VPNs']];
+ <div class="vmsg"><div class="vav" style="background:${v.c}">${v.u.replace(/[^A-Za-z0-9]/g,'')[0].toUpperCase()}</div><div>
+ <div><span class="vu" style="color:${v.c}">${v.u}</span>${v.tag?`<span class="vtag ${v.tc}">${v.tag}</span>`:''}<span class="vt">${v.t}</span></div>
+ <div class="vtxt">${v.m}</div>
+ <div class="vrx">${v.rx.map(r=>`<span class="vr">${r}</span>`).join('')}</div></div></div>`).join('');
+  const CATS=[['all','All stock'],['boosting','Social Boosting'],['bots','Bot Development'],['giftcards','Gift Cards'],['games','Games'],['vpn','VPNs']];
 const FB_BOOST=svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#FF73FA" d="M32 5l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/></svg>');
-const FB_BOT=svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="30" rx="8" fill="#0b2146" stroke="#2b9aff" stroke-width="4"/><circle cx="23" cy="33" r="4" fill="#33e1ff"/><circle cx="41" cy="33" r="4" fill="#33e1ff"/></svg>');
+const FB_BOT=svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="30" rx="8" fill="#0B2146" stroke="#56BEFF" stroke-width="4"/><circle cx="23" cy="33" r="4" fill="#3EE6FF"/><circle cx="41" cy="33" r="4" fill="#3EE6FF"/></svg>');
+
 const P=[
- {id:'off',k:'boosting',n:'Discord Offline Members',d:'500 – 30,000 offline members added to your server.',st:'500–30k',p:10,ic:'https://cdn.simpleicons.org/discord/5865F2',t:[['500',0.99],['1K',1.99],['2K',3.99],['5K',9.99],['10K',19.99],['15K',29.99],['20K',39.99],['25K',49.99],['30K',59.99]]},
- {id:'on',k:'boosting',n:'Discord Online Members',d:'500 – 30,000 online members added to your server.',st:'500–30k',p:9,ic:'https://cdn.simpleicons.org/discord/818CF8',t:[['500',0.99],['1K',1.99],['2K',3.99],['5K',9.99],['10K',19.99],['15K',29.99],['20K',39.99],['25K',49.99],['30K',59.99]]},
- {id:'bst',k:'boosting',n:'Discord Server Boosts',d:'Minimum 4 boosts · maximum 50 boosts.',st:'4–50',p:10,ic:FB_BOOST,t:[['4',1.99],['6',2.99],['8',3.99],['10',4.49],['12',5.49],['14',6.49],['16',7.49],['20',8.99],['25',10.49],['30',11.99],['35',13.49],['40',14.99],['45',16.49],['50',17.99]]},
- {id:'tw',k:'boosting',n:'Twitch Followers',d:'500 – 20,000 Twitch followers.',st:'500–20k',p:8,ic:'https://cdn.simpleicons.org/twitch/9146FF',t:[['500',0.49],['1K',0.99],['2K',1.99],['3K',2.99],['4K',3.99],['5K',4.99],['7.5K',7.49],['10K',9.99],['12.5K',12.49],['15K',14.99],['17.5K',17.49],['20K',19.99]]},
- {id:'yt',k:'boosting',n:'YouTube Subscribers',d:'1,000 – 10,000 YouTube subscribers.',st:'1k–10k',p:7,ic:'https://cdn.simpleicons.org/youtube/FF0000',t:[['1K',0.99],['2K',1.99],['3K',2.99],['4K',3.99],['5K',4.99],['6K',5.99],['7K',6.99],['8K',7.99],['9K',8.99],['10K',9.99]]},
- {id:'b1',k:'bots',n:'Custom Bot — 15 to 3K Commands + Dashboard',d:'Full custom Discord bot with web dashboard. Ticket to discuss.',st:'Custom',p:10,ic:FB_BOT,t:[['Quote',0]]},
- {id:'b2',k:'bots',n:'Broadcast Bot',d:'DM / channel broadcast bot for announcements and promos.',st:'Stocked',p:7,ic:FB_BOT,t:[['Quote',0]]},
- {id:'b3',k:'bots',n:'Other Bot Development',d:'Ticket, mod, verification, economy bots & more — ask in ticket.',st:'Custom',p:6,ic:FB_BOT,t:[['Quote',0]]},
- {id:'ap',k:'giftcards',n:'Apple iTunes Gift Card',d:'US / EU iTunes & App Store credit.',st:'Stocked',p:8,ic:'https://cdn.simpleicons.org/apple/FFFFFF',t:[['$10',6.99],['$15',10.99],['$20',13.99],['$25',17.49],['$30',20.99],['$35',24.49],['$40',27.99],['$45',31.49],['$50',34.99]]},
- {id:'vb',k:'giftcards',n:'Fortnite V-Bucks',d:'800 – 5,000 V-Bucks gift card codes.',st:'Stocked',p:9,ic:'https://cdn.simpleicons.org/fortnite/5B8CFF',t:[['800',3.99],['1,000',4.99],['1,500',7.49],['2,000',9.99],['2,500',12.49],['3,000',14.99],['3,500',17.49],['4,000',19.99],['4,500',22.49],['5,000',24.99]]},
- {id:'rb',k:'giftcards',n:'Robux',d:'500 – 5,000 Robux top-up / gift cards.',st:'Stocked',p:10,ic:'https://cdn.simpleicons.org/roblox/E2231A',t:[['500',1.99],['1,000',3.99],['1,500',5.99],['2,000',7.99],['2,500',9.99],['3,000',11.99],['3,500',13.99],['4,000',15.99],['4,500',17.99],['5,000',19.99]]},
- {id:'ps',k:'giftcards',n:'PlayStation Gift Card',d:'PSN wallet credit.',st:'Stocked',p:6,ic:'https://cdn.simpleicons.org/playstation/0070D1',t:[['$10',4.99],['$15',7.49],['$20',9.99],['$25',12.49],['$30',14.99],['$35',17.49],['$40',19.99],['$45',22.49],['$50',24.99]]},
- {id:'sc',k:'giftcards',n:'Steam Gift Card',d:'Steam wallet codes.',st:'Stocked',p:8,ic:'https://cdn.simpleicons.org/steam/66C0F4',t:[['$5',3],['$10',7],['$15',10.5],['$20',14],['$25',17.5],['$30',21],['$35',24.5],['$40',28],['$45',31.5],['$50',35]]},
- {id:'sg',k:'games',n:'Steam Games',d:'Steam games stocked — price confirmed in ticket.',st:'Stocked',p:9,ic:'https://cdn.simpleicons.org/steam/66C0F4',t:[['Ticket',0]]},
- {id:'gta',k:'games',n:'GTA VI',d:'Grand Theft Auto VI — stocked.',st:'Stocked',p:10,ic:'https://cdn.simpleicons.org/rockstargames/FCAF17',t:[['Standard',54.99]]},
- {id:'mu',k:'vpn',n:'Mullvad VPN',d:'Privacy-first VPN subscription.',st:'Stocked',p:6,ic:'https://cdn.simpleicons.org/mullvad/D2943A',t:[['Subscription',3.99]]},
- {id:'ip',k:'vpn',n:'IPVanish VPN',d:'Fast, reliable VPN subscription.',st:'Stocked',p:5,ic:'https://cdn.simpleicons.org/ipvanish/22D3EE',t:[['Subscription',3.99]]},
- {id:'ex',k:'vpn',n:'ExpressVPN',d:'Premium VPN activation.',st:'Stocked',p:8,ic:'https://cdn.simpleicons.org/expressvpn/DA3940',t:[['Subscription',3.99]]},
- {id:'cg',k:'vpn',n:'CyberGhost VPN',d:'Multi-device VPN account.',st:'Stocked',p:5,ic:'https://cdn.simpleicons.org/cyberghost/FACC15',t:[['Subscription',3.99]]},
- {id:'pr',k:'vpn',n:'Proton VPN',d:'Secure Proton VPN Plus.',st:'Stocked',p:6,ic:'https://cdn.simpleicons.org/protonvpn/8B5CF6',t:[['Subscription',3.99]]},
- {id:'no',k:'vpn',n:'NordVPN',d:'NordVPN account, instant delivery.',st:'Stocked',p:9,ic:'https://cdn.simpleicons.org/nordvpn/4687FF',t:[['Subscription',4.99]]},
- {id:'su',k:'vpn',n:'Surfshark VPN',d:'Unlimited-device VPN subscription.',st:'Stocked',p:6,ic:'https://cdn.simpleicons.org/surfshark/178A80',t:[['Subscription',3.99]]}
+ {id:'off',k:'boosting',n:'Discord Offline Members',d:'500 – 30,000 offline members added to your server.',tags:['500–30k','Instant start'],p:10,ic:'https://cdn.simpleicons.org/discord/5865F2',t:[['500',0.99],['1K',1.99],['2K',3.99],['5K',9.99],['10K',19.99],['15K',29.99],['20K',39.99],['25K',49.99],['30K',59.99]]},
+ {id:'on',k:'boosting',n:'Discord Online Members',d:'500 – 30,000 online members added to your server.',tags:['500–30k','Online'],p:9,ic:'https://cdn.simpleicons.org/discord/818CF8',t:[['500',0.99],['1K',1.99],['2K',3.99],['5K',9.99],['10K',19.99],['15K',29.99],['20K',39.99],['25K',49.99],['30K',59.99]]},
+ {id:'bst',k:'boosting',n:'Discord Server Boosts',d:'Minimum 4 boosts · maximum 50 boosts.',tags:['4–50','Instant'],p:10,ic:FB_BOOST,t:[['4',1.99],['6',2.99],['8',3.99],['10',4.49],['12',5.49],['14',6.49],['16',7.49],['20',8.99],['25',10.49],['30',11.99],['35',13.49],['40',14.99],['45',16.49],['50',17.99]]},
+ {id:'tw',k:'boosting',n:'Twitch Followers',d:'500 – 20,000 Twitch followers.',tags:['500–20k','Fast'],p:8,ic:'https://cdn.simpleicons.org/twitch/9146FF',t:[['500',0.49],['1K',0.99],['2K',1.99],['3K',2.99],['4K',3.99],['5K',4.99],['7.5K',7.49],['10K',9.99],['12.5K',12.49],['15K',14.99],['17.5K',17.49],['20K',19.99]]},
+ {id:'yt',k:'boosting',n:'YouTube Subscribers',d:'1,000 – 10,000 YouTube subscribers.',tags:['1k–10k','Subs'],p:7,ic:'https://cdn.simpleicons.org/youtube/FF0000',t:[['1K',0.99],['2K',1.99],['3K',2.99],['4K',3.99],['5K',4.99],['6K',5.99],['7K',6.99],['8K',7.99],['9K',8.99],['10K',9.99]]},
+ {id:'b1',k:'bots',n:'Custom Bot — 15 to 3K Commands + Dashboard',d:'Full custom Discord bot with web dashboard.',tags:['Custom','Dashboard'],p:10,ic:FB_BOT,t:[['Ticket',0]]},
+ {id:'b2',k:'bots',n:'Broadcast Bot',d:'DM / channel broadcast bot for announcements and promos.',tags:['Stocked'],p:7,ic:FB_BOT,t:[['Ticket',0]]},
+ {id:'b3',k:'bots',n:'Other Bot Development',d:'Ticket, mod, verification, economy bots & more.',tags:['Custom'],p:6,ic:FB_BOT,t:[['Ticket',0]]},
+ {id:'ap',k:'giftcards',n:'Apple iTunes Gift Card',d:'US / EU iTunes & App Store credit.',tags:['Stocked','Any region'],p:8,ic:'https://cdn.simpleicons.org/apple/FFFFFF',t:[['$10',6.99],['$15',10.99],['$20',13.99],['$25',17.49],['$30',20.99],['$35',24.49],['$40',27.99],['$45',31.49],['$50',34.99]]},
+ {id:'vb',k:'giftcards',n:'Fortnite V-Bucks',d:'800 – 5,000 V-Bucks gift card codes.',tags:['Stocked','Fast'],p:9,ic:'https://cdn.simpleicons.org/fortnite/5B8CFF',t:[['800',3.99],['1,000',4.99],['1,500',7.49],['2,000',9.99],['2,500',12.49],['3,000',14.99],['3,500',17.49],['4,000',19.99],['4,500',22.49],['5,000',24.99]]},
+ {id:'rb',k:'giftcards',n:'Robux',d:'500 – 5,000 Robux top-up / gift cards.',tags:['Stocked','Instant'],p:10,ic:'https://cdn.simpleicons.org/roblox/E2231A',t:[['500',1.99],['1,000',3.99],['1,500',5.99],['2,000',7.99],['2,500',9.99],['3,000',11.99],['3,500',13.99],['4,000',15.99],['4,500',17.99],['5,000',19.99]]},
+ {id:'ps',k:'giftcards',n:'PlayStation Gift Card',d:'PSN wallet credit.',tags:['Stocked','PSN'],p:6,ic:'https://cdn.simpleicons.org/playstation/0070D1',t:[['$10',4.99],['$15',7.49],['$20',9.99],['$25',12.49],['$30',14.99],['$35',17.49],['$40',19.99],['$45',22.49],['$50',24.99]]},
+ {id:'sc',k:'giftcards',n:'Steam Gift Card',d:'Steam wallet codes.',tags:['Stocked','Steam'],p:8,ic:'https://cdn.simpleicons.org/steam/66C0F4',t:[['$5',3],['$10',7],['$15',10.5],['$20',14],['$25',17.5],['$30',21],['$35',24.5],['$40',28],['$45',31.5],['$50',35]]},
+ {id:'sg',k:'games',n:'Steam Games',d:'Steam games stocked — price confirmed in ticket.',tags:['Stocked','Ticket price'],p:9,ic:'https://cdn.simpleicons.org/steam/66C0F4',t:[['Ticket',0]]},
+ {id:'gta',k:'games',n:'GTA VI',d:'Grand Theft Auto VI — stocked.',tags:['Stocked','Hot'],p:10,ic:'https://cdn.simpleicons.org/rockstargames/FCAF17',t:[['Standard',54.99]]},
+ {id:'mu',k:'vpn',n:'Mullvad VPN',d:'Privacy-first VPN subscription.',tags:['Stocked'],p:6,ic:'https://cdn.simpleicons.org/mullvad/D2943A',t:[['Subscription',3.99]]},
+ {id:'ip',k:'vpn',n:'IPVanish VPN',d:'Fast, reliable VPN subscription.',tags:['Stocked'],p:5,ic:'https://cdn.simpleicons.org/ipvanish/22D3EE',t:[['Subscription',3.99]]},
+ {id:'ex',k:'vpn',n:'ExpressVPN',d:'Premium VPN activation.',tags:['Stocked'],p:8,ic:'https://cdn.simpleicons.org/expressvpn/DA3940',t:[['Subscription',3.99]]},
+ {id:'cg',k:'vpn',n:'CyberGhost VPN',d:'Multi-device VPN account.',tags:['Stocked'],p:5,ic:'https://cdn.simpleicons.org/cyberghost/FACC15',t:[['Subscription',3.99]]},
+ {id:'pr',k:'vpn',n:'Proton VPN',d:'Secure Proton VPN Plus.',tags:['Stocked'],p:6,ic:'https://cdn.simpleicons.org/protonvpn/8B5CF6',t:[['Subscription',3.99]]},
+ {id:'no',k:'vpn',n:'NordVPN',d:'NordVPN account, instant delivery.',tags:['Stocked','Popular'],p:9,ic:'https://cdn.simpleicons.org/nordvpn/4687FF',t:[['Subscription',4.99]]},
+ {id:'su',k:'vpn',n:'Surfshark VPN',d:'Unlimited-device VPN subscription.',tags:['Stocked'],p:6,ic:'https://cdn.simpleicons.org/surfshark/178A80',t:[['Subscription',3.99]]}
 ];
 
-let cat='all',qry='',srt='pop',sel={},cart=new Map();
+let cat='all',qry='',sel={},cart=new Map();
 const $=id=>document.getElementById(id);
-let tt;function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
+let tt;
+function toast(m){$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),2200)}
 function cp(t){if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});else{let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}}
-function nCat(k){return k==='all'?P.length:P.filter(x=>x.k===k).length}
-function rCats(){$('cBar').innerHTML=CATS.map(c=>`<button class="cbtn ${c[0]===cat?'on':''}" data-c="${c[0]}">${c[1]} ${nCat(c[0])}</button>`).join('')}
+const nC=k=>k==='all'?P.length:P.filter(x=>x.k===k).length;
+
+function rCats(){
+ $('cBar').innerHTML=CATS.map(c=>`<button class="chip ${c[0]===cat?'on':''}" data-c="${c[0]}">${c[1]} <span class="n">${nC(c[0])}</span></button>`).join('');
+}
 function rGrid(){
  let L=P.filter(p=>(cat==='all'||p.k===cat)&&(!qry||(p.n+' '+p.d+' '+p.k).toLowerCase().includes(qry)));
- L.sort((a,b)=>srt==='low'?a.t[0][1]-b.t[0][1]:srt==='high'?b.t[b.t.length-1][1]-a.t[a.t.length-1][1]:b.p-a.p);
- $('sum').textContent=L.length+' items';
- if(!L.length){$('grid').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--mu)">No stock found. <a href="'+DC+'" style="color:var(--cy)">Open ticket</a></div>';return}
+ L.sort((a,b)=>b.p-a.p);
+ if(!L.length){$('grid').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);border:1px dashed var(--line);border-radius:16px">No stock found. <a href="'+DC+'" style="color:var(--cyan);font-weight:700">Open a ticket</a></div>';return}
  $('grid').innerHTML=L.map(p=>{
-  let ti=sel[p.id]??0,t=p.t[ti],lab=(CATS.find(c=>c[0]===p.k)||[])[1]||p.k,pr=t[1]===0?'Ticket Price':'$'+t[1].toFixed(2),bl=t[1]===0?'Open Ticket':'Add to Order';
+  let i=sel[p.id]??0,t=p.t[i],lab=(CATS.find(c=>c[0]===p.k)||[])[1]||p.k;
   return `<article class="card" data-id="${p.id}">
-   <div class="ctop"><div class="cico"><img src="${p.ic}" onerror="this.style.display='none'"></div><div><div class="cey">${lab}</div><h3>${p.n}</h3></div><span class="stk">${p.st}</span></div>
-   <p class="cdesc">${p.d}</p>
-   <div class="tw">${p.t.map((x,i)=>`<button class="tier ${i===ti?'on':''}" data-t="${i}">${x[0]} <b>${x[1]?('$'+x[1].toFixed(2)):'Ticket'}</b></button>`).join('')}</div>
-   <div class="cfoot"><span class="pr">${pr}</span><button class="add" data-a="${p.id}">${bl}</button></div>
-  </article>`}).join('');
+   <div class="cart-top"><img src="${p.ic}" alt="" onerror="this.style.display='none'"></div>
+   <div class="crow"><span class="cbadge">${lab}</span><span class="instock"><i></i>In stock</span></div>
+   <h3>${p.n}</h3>
+   <p>${p.d}</p>
+   <div class="ctags">${p.tags.map(x=>`<span class="tag">${x}</span>`).join('')}</div>
+   <div class="tw">${p.t.map((x,j)=>`<button class="tier ${j===i?'on':''}" data-t="${j}">${x[0]} <b>${x[1]?('$'+x[1].toFixed(2)):'Ticket'}</b></button>`).join('')}</div>
+   <div class="cfoot"><span class="price" data-pr>${t[1]===0?'Price in ticket':'$'+t[1].toFixed(2)}</span><button class="order-btn" data-a="${p.id}">Order ⚡</button></div>
+  </article>`;
+ }).join('');
 }
 $('grid').addEventListener('click',e=>{
- const tb=e.target.closest('.tier');if(tb){let c=tb.closest('.card'),id=c.dataset.id,i=+tb.dataset.t,p=P.find(x=>x.id===id);sel[id]=i;c.querySelectorAll('.tier').forEach(b=>b.classList.toggle('on',b===tb));let t=p.t[i];c.querySelector('.pr').textContent=t[1]?('$'+t[1].toFixed(2)):'Ticket Price';c.querySelector('.add').textContent=t[1]?'Add to Order':'Open Ticket';return}
- const ab=e.target.closest('[data-a]');if(ab)addTray(ab.dataset.a);
+ const tb=e.target.closest('.tier');
+ if(tb){let c=tb.closest('.card'),id=c.dataset.id,i=+tb.dataset.t,p=P.find(x=>x.id===id);sel[id]=i;c.querySelectorAll('.tier').forEach(b=>b.classList.toggle('on',b===tb));let t=p.t[i];c.querySelector('[data-pr]').textContent=t[1]===0?'Price in ticket':'$'+t[1].toFixed(2);return}
+ const ab=e.target.closest('[data-a]');if(ab)add(ab.dataset.a);
 });
-function addTray(id){let p=P.find(x=>x.id===id),i=sel[id]??0,t=p.t[i];if(t[1]===0){toast('Opening ticket…');cp('NORVA STORE QUOTE\nItem: '+p.n);window.open(DC,'_blank');return}
- let k=id+'__'+i;cart.has(k)?cart.get(k).q++:cart.set(k,{id,i,q:1});rTray();toast('Added '+p.n+' ('+t[0]+')')}
-function rTray(){let c=0,s=0;cart.forEach(v=>{let p=P.find(x=>x.id===v.id);c+=v.q;s+=v.q*p.t[v.i][1]});$('tCnt').textContent=c+' items';$('tSum').textContent='$'+s.toFixed(2);$('tray').classList.toggle('on',c>0)}
-$('tOpen').onclick=()=>{let c=0,s=0;cart.forEach(v=>{let p=P.find(x=>x.id===v.id);c+=v.q;s+=v.q*p.t[v.i][1]});
- if(!c){$('mBody').innerHTML='<h3>Order Tray</h3><p style="color:var(--mu);font-size:12.5px">Empty — pick a pack first.</p>';$('modal').classList.add('on');return}
- let h='<h3 style="margin:0 0 12px;font-family:Space Grotesk">Your Order</h3>';
- cart.forEach((v,k)=>{let p=P.find(x=>x.id===v.id),t=p.t[v.i];h+=`<div class="tline" data-k="${k}"><div><b>${p.n}</b><small>${t[0]} · $${t[1].toFixed(2)} each</small></div><div style="text-align:right"><span class="p">$${(t[1]*v.q).toFixed(2)}</span><div style="margin-top:4px"><button class="qbtn" data-q="-1">−</button> <span style="font-family:'JetBrains Mono'">${v.q}</span> <button class="qbtn" data-q="1">+</button></div></div></div>`});
- h+=`<div style="display:flex;justify-content:space-between;padding:10px 0;font-weight:700">Total <span style="font-family:'JetBrains Mono';color:var(--cy);font-size:18px">$${s.toFixed(2)}</span></div>
+function add(id){
+ let p=P.find(x=>x.id===id),i=sel[id]??0,t=p.t[i];
+ if(t[1]===0){toast('Opening ticket…');cp('NORVA STORE QUOTE\nItem: '+p.n);window.open(DC,'_blank');return}
+ let k=id+'__'+i;cart.has(k)?cart.get(k).q++:cart.set(k,{id,i,q:1});
+ toast('Added '+p.n+' ('+t[0]+')');openModal();
+}
+function openModal(){
+ if(!cart.size){$('mBody').innerHTML='<h3 style="margin:0 0 8px;font-family:Outfit">Order Tray</h3><p style="color:var(--muted);font-size:12.5px">Pick a pack and click Order ⚡ to add items.</p>';$('modal').classList.add('on');return}
+ let s=0,h='<h3 style="margin:0 0 12px;font-family:Outfit">Your Order</h3>';
+ cart.forEach((v,k)=>{let p=P.find(x=>x.id===v.id),t=p.t[v.i];s+=t[1]*v.q;h+=`<div class="tline" data-k="${k}"><div><b>${p.n}</b><small>${t[0]} · $${t[1].toFixed(2)} each</small></div><div style="text-align:right"><b style="color:var(--cyan);font-family:'JetBrains Mono'">$${(t[1]*v.q).toFixed(2)}</b><div style="margin-top:4px"><button class="qbtn" data-q="-1">−</button> ${v.q} <button class="qbtn" data-q="1">+</button></div></div></div>`});
+ h+=`<div style="display:flex;justify-content:space-between;padding:8px 0;font-weight:800">Total <span style="font-family:'JetBrains Mono';color:var(--cyan);font-size:17px">$${s.toFixed(2)}</span></div>
  <label class="fld">Discord username / ID<input id="du" placeholder="username or ID"></label>
  <label class="fld">Payment<select id="pm"><option>Bitcoin (BTC)</option><option>Litecoin (LTC)</option><option>Ethereum (ETH)</option><option>Solana (SOL)</option><option>Tron (TRX)</option><option>BNB (BSC)</option><option>XRP</option><option>Dogecoin (DOGE)</option><option>Xbox Gift Card</option><option>Netflix Gift Card</option><option>Steam Gift Card</option><option>PlayStation Gift Card</option><option>Apple Gift Card</option><option>Nintendo eShop</option><option>Fortnite V-Bucks</option><option>Roblox / Robux</option></select></label>
- <button class="bmain" id="mk">Generate Ticket Message</button>`;
+ <button class="blue-btn" id="mk" style="width:100%;padding:12px">Generate Ticket Message</button>`;
  $('mBody').innerHTML=h;$('modal').classList.add('on');
- $('mBody').querySelectorAll('.tline').forEach(el=>el.onclick=e=>{let q=e.target.closest('[data-q]');if(!q)return;let v=cart.get(el.dataset.k);v.q+=+q.dataset.q;if(v.q<=0)cart.delete(el.dataset.k);rTray();$('tOpen').click()});
- $('mk').onclick=()=>{let u=$('du').value.trim();if(!u){$('du').style.borderColor='#f06262';return}let pay=$('pm').value,oid='NVR-'+Math.floor(10000+Math.random()*89999),ls=[];cart.forEach(v=>{let p=P.find(x=>x.id===v.id),t=p.t[v.i];ls.push('• '+v.q+'x '+p.n+' ('+t[0]+') — $'+(t[1]*v.q).toFixed(2))});
- let txt='NORVA STORE ORDER\nID: '+oid+'\nDiscord: '+u+'\nPayment: '+pay+'\n──────────\n'+ls.join('\n')+'\n──────────\nTotal: $'+s.toFixed(2);cp(txt);
- $('mBody').innerHTML=`<h3 style="margin:0 0 8px;font-family:Space Grotesk">Order Ready</h3><p style="font-size:12px;color:var(--mu)">ID: ${oid}</p><pre style="background:#040914;border:1px solid var(--ln);border-radius:9px;padding:10px;font:11px 'JetBrains Mono';white-space:pre-wrap;color:#cfe0ff">${txt}</pre><button class="bmain" id="cp2">Copy Order Text</button><button class="add" id="gd" style="width:100%;margin-top:6px;padding:10px">Open Discord Ticket →</button>`;
- $('cp2').onclick=()=>{cp(txt);$('cp2').textContent='Copied'};$('gd').onclick=()=>{cp(txt);window.open(DC,'_blank')}}
-};
+ $('mBody').querySelectorAll('.tline').forEach(el=>el.onclick=e=>{let q=e.target.closest('[data-q]');if(!q)return;let v=cart.get(el.dataset.k);v.q+=+q.dataset.q;if(v.q<=0)cart.delete(el.dataset.k);openModal()});
+ $('mk').onclick=()=>{
+  let u=$('du').value.trim();if(!u){$('du').style.borderColor='#f06262';return}
+  let pay=$('pm').value,oid='NVR-'+Math.floor(10000+Math.random()*89999),ls=[];
+  cart.forEach(v=>{let p=P.find(x=>x.id===v.id),t=p.t[v.i];ls.push('• '+v.q+'x '+p.n+' ('+t[0]+') — $'+(t[1]*v.q).toFixed(2))});
+  let txt='NORVA STORE ORDER\nID: '+oid+'\nDiscord: '+u+'\nPayment: '+pay+'\n──────────\n'+ls.join('\n')+'\n──────────\nTotal: $'+s.toFixed(2);
+  cp(txt);
+  $('mBody').innerHTML=`<h3 style="margin:0 0 6px;font-family:Outfit">Order Ready</h3><p style="font-size:12px;color:var(--muted)">ID: ${oid}</p><pre style="background:#040914;border:1px solid var(--line);border-radius:9px;padding:10px;font:11px 'JetBrains Mono';white-space:pre-wrap;color:#cfe0ff">${txt}</pre><button class="blue-btn" id="cp2" style="width:100%;padding:11px">Copy Order Text</button><a class="blue-btn" href="${DC}" target="_blank" style="width:100%;padding:11px;margin-top:7px;background:#5865F2;color:#fff;box-shadow:none">Open Discord Ticket →</a>`;
+  $('cp2').onclick=()=>{cp(txt);$('cp2').textContent='Copied'};
+ };
+}
 $('mx').onclick=()=>$('modal').classList.remove('on');
 $('modal').onclick=e=>{if(e.target===$('modal'))$('modal').classList.remove('on')};
 $('cBar').addEventListener('click',e=>{let b=e.target.closest('[data-c]');if(!b)return;cat=b.dataset.c;rCats();rGrid()});
 $('q').oninput=e=>{qry=e.target.value.trim().toLowerCase();rGrid()};
-$('srt').onchange=e=>{srt=e.target.value;rGrid()};
 $('yr').textContent=new Date().getFullYear();
-rCats();rGrid();rTray();
+rCats();rGrid();
 })();
 </script>
 </body>
