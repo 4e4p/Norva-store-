@@ -3,349 +3,1394 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Norva Store — Discord Boosting, Gift Cards, Games & VPNs</title>
-<meta name="description" content="Norva Store — Discord boosting, gift cards, games & VPNs. Open a ticket to order.">
-<meta name="theme-color" content="#08080A">
+<title>Norva Store — Discord Boosting, Bots, Gift Cards, Games & VPNs</title>
+<meta name="description" content="Norva Store — Discord boosting, bot development, gift cards, games and VPNs. Instant delivery, 24/7 support.">
+<meta name="theme-color" content="#040711">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#08080A;--bg2:#0F1014;--card:#13141A;--bd:rgba(255,208,0,.14);--bds:rgba(255,208,0,.42);--gold:#FFD000;--text:#F5F6F8;--muted:#949AA8;--green:#22C55E;--dc:#5865F2;--r:18px;--nav:68px;--pad:clamp(16px,4vw,32px);--max:1200px}
+:root{
+  --bg:#040711;
+  --bg2:#081022;
+  --bg3:#0c1730;
+  --panel:rgba(11,19,38,.84);
+  --panel2:rgba(15,26,51,.78);
+  --line:rgba(92,164,255,.2);
+  --line2:rgba(108,190,255,.5);
+  --blue:#2b8cff;
+  --blue2:#63beff;
+  --cyan:#3ce4ff;
+  --silver:#e7f0ff;
+  --text:#eef5ff;
+  --muted:#8ea3c6;
+  --dim:#5c7196;
+  --green:#3ecf72;
+  --amber:#f5a524;
+  --red:#f06262;
+  --r:16px;
+}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip;scroll-padding-top:calc(var(--nav) + 24px)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  font-size:14px;line-height:1.48;overflow-x:clip;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(55% 38% at 50% 0%, rgba(43,140,255,.18), transparent 70%),
+    radial-gradient(30% 28% at 88% 14%, rgba(60,228,255,.08), transparent 70%),
+    radial-gradient(30% 30% at 10% 40%, rgba(43,140,255,.07), transparent 70%);
+  background-attachment:fixed;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background-image:
+    linear-gradient(rgba(100,170,255,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(100,170,255,.04) 1px,transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(80% 60% at 50% 0%,#000 20%,transparent 85%);
+  -webkit-mask-image:radial-gradient(80% 60% at 50% 0%,#000 20%,transparent 85%);
+}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
-button{font-family:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
-section[id]{scroll-margin-top:calc(var(--nav) + 16px)}
+button,input,select{font-family:inherit}
 .hide{display:none!important}
-h1,h2,h3,h4{font-family:'Outfit',sans-serif;letter-spacing:-.03em;margin:0}
-.wrap{width:min(var(--max),100% - var(--pad)*2);margin-inline:auto}
-.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:200;pointer-events:none}
-.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#FFD000,#FF8A00,#FFD000);box-shadow:0 0 14px rgba(255,208,0,.7);border-radius:0 3px 3px 0;transition:width .08s linear}
-.ticker{background:linear-gradient(90deg,#1a1400,#2b1f00,#1a1400);border-bottom:1px solid var(--bd);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);padding:8px var(--pad);text-align:center;position:relative;z-index:60}
-.nav{position:sticky;top:0;z-index:100;height:var(--nav);background:rgba(8,8,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.06)}
-.nav-inner{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-badge{width:40px;height:40px;border-radius:11px;overflow:hidden;flex:0 0 auto;background:radial-gradient(circle at 30% 30%,#FFD000,#7a4a00);border:1px solid var(--bds);display:grid;place-items:center;box-shadow:0 0 18px rgba(255,208,0,.25)}
-.brand-badge img{width:100%;height:100%;object-fit:cover}
-.brand-badge svg{width:100%;height:100%}
-.brand-name{font-family:'Outfit',sans-serif;font-weight:900;font-size:1.22rem;letter-spacing:-.02em;white-space:nowrap;background:linear-gradient(180deg,#FFF2A8,#FFD000 55%,#D98A00);-webkit-background-clip:text;background-clip:text;color:transparent}
-.nav-links{display:none;gap:28px;font-size:.9rem;font-weight:600;color:var(--muted)}
-.nav-links a:hover{color:var(--gold)}
-.nav-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#FFE066,#FFB800);color:#120D00;font-weight:800;font-size:.85rem;padding:10px 16px;border-radius:10px;white-space:nowrap;box-shadow:0 4px 18px rgba(255,184,0,.28);transition:transform .15s,box-shadow .15s}
-.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(255,184,0,.4)}
-@media(min-width:880px){.nav-links{display:flex}}
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:clamp(40px,7vw,84px) 0 clamp(56px,8vw,96px);overflow:hidden;perspective:1400px}
-.hero-floor{position:absolute;left:-60%;right:-60%;bottom:-2px;height:46%;background:repeating-linear-gradient(90deg,rgba(255,208,0,.16) 0 1px,transparent 1px 72px),repeating-linear-gradient(0deg,rgba(255,208,0,.16) 0 1px,transparent 1px 72px);transform:perspective(420px) rotateX(64deg);transform-origin:center bottom;pointer-events:none;mask-image:linear-gradient(to top,#000 0%,#000 30%,transparent 92%);-webkit-mask-image:linear-gradient(to top,#000 0%,#000 30%,transparent 92%);opacity:.55}
-.hero-glow{position:absolute;inset:-20% -10% auto -10%;height:650px;pointer-events:none;background:radial-gradient(45% 45% at 50% 25%,rgba(255,196,0,.22),transparent 70%),radial-gradient(30% 40% at 80% 10%,rgba(255,100,0,.12),transparent 70%)}
-.hero-orb{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 32%,rgba(255,224,102,.65),rgba(255,140,0,.14) 58%,transparent 72%);filter:blur(1px);will-change:transform}
-.o1{width:160px;height:160px;top:14%;left:6%;opacity:.7}
-.o2{width:90px;height:90px;top:62%;right:12%;opacity:.6}
-.o3{width:220px;height:220px;bottom:-40px;left:38%;opacity:.35}
-.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1fr;gap:36px;align-items:center;width:min(var(--max),100% - var(--pad)*2);margin-inline:auto;will-change:transform,opacity}
-@media(min-width:900px){.hero-inner{grid-template-columns:1.15fr .85fr;gap:48px}}
-.hero-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,208,0,.08);border:1px solid var(--bds);color:var(--gold);font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:20px}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 1.8s infinite}
+.wrap{width:min(1160px,100% - 28px);margin-inline:auto;position:relative;z-index:1}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#060b18}
+::-webkit-scrollbar-thumb{background:#1b3057;border-radius:9px;border:1px solid rgba(99,190,255,.18)}
+::-webkit-scrollbar-thumb:hover{background:#27508e}
+
+/* ===== TOP BAR ===== */
+.topbar{background:rgba(2,5,12,.9);border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted);position:relative;z-index:10}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.topbar .wrap::-webkit-scrollbar{display:none}
+.topbar b{color:var(--cyan);font-weight:700}
+.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);margin-right:5px;vertical-align:middle;animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.hero h1{font-size:clamp(2.4rem,7.2vw,4.8rem);line-height:.94;font-weight:900;margin-bottom:18px}
-.hero h1 .gold{background:linear-gradient(180deg,#FFF4B8 0%,#FFD000 50%,#E08A00 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 20px rgba(255,190,0,.25))}
-.hero-sub{color:var(--muted);font-size:clamp(.98rem,1.5vw,1.12rem);max-width:48ch;margin:0 0 28px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 24px;border-radius:12px;font-weight:800;font-size:.95rem;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s}
-.btn-gold{background:linear-gradient(180deg,#FFE066,#FFB800);color:#120D00;box-shadow:0 8px 26px rgba(255,184,0,.3)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(255,184,0,.45)}
-.btn-dc{background:var(--dc);color:#fff;box-shadow:0 8px 24px rgba(88,101,242,.28)}
-.btn-dc:hover{transform:translateY(-2px);background:#4752e0}
-.btn-dark{background:var(--card);color:var(--text);border:1px solid rgba(255,255,255,.12)}
-.btn-dark:hover{border-color:var(--bds);color:var(--gold)}
-.scroll-hint{display:inline-flex;align-items:center;gap:10px;margin-top:36px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:color .15s}
-.scroll-hint:hover{color:var(--gold)}
-.scroll-hint svg{animation:bounce 1.6s ease-in-out infinite}
-@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
-.emblem-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:240px}
-.emblem-glow{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,196,0,.36),transparent 68%);filter:blur(22px);pointer-events:none;animation:glowPulse 4s ease-in-out infinite}
-@keyframes glowPulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
-.emblem-img,.emblem-fallback{position:relative;z-index:1;width:min(100%,420px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 22px 46px rgba(0,0,0,.7));animation:emblemFloat 6s ease-in-out infinite;transform-style:preserve-3d}
-@keyframes emblemFloat{0%,100%{transform:perspective(1000px) translateY(0) rotateY(-7deg)}50%{transform:perspective(1000px) translateY(-12px) rotateY(7deg)}}
-.marquee{overflow:hidden;border-block:1px solid rgba(255,255,255,.07);background:var(--bg2);padding:16px 0;position:relative}
-.marquee-track{display:flex;gap:44px;width:max-content;animation:scroll 32s linear infinite;white-space:nowrap}
-.marquee-track span{font-family:'Outfit',sans-serif;font-weight:900;font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.marquee-track span::after{content:"✦";margin-left:44px;color:var(--gold);font-size:.6rem;vertical-align:middle}
-@keyframes scroll{to{transform:translateX(-50%)}}
-.sec{padding:clamp(56px,8vw,96px) 0}
-.sec-head{display:flex;flex-direction:column;gap:10px;margin-bottom:clamp(24px,4vw,40px)}
-.sec-kicker{color:var(--gold);font-size:.76rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.sec-head h2{font-size:clamp(1.9rem,4.5vw,3rem);font-weight:900;line-height:1.02}
-.sec-head p{color:var(--muted);max-width:52ch;margin:0;font-size:.96rem}
-.reveal{opacity:0;transform:perspective(1000px) translateY(34px) rotateX(10deg);transition:opacity .75s,transform .75s cubic-bezier(.2,.8,.2,1);will-change:transform,opacity}
-.reveal.in{opacity:1;transform:perspective(1000px) translateY(0) rotateX(0)}
-.controls{display:flex;flex-direction:column;gap:14px;margin-bottom:28px}
-.search-box{position:relative}
-.search-box input{width:100%;height:48px;padding:0 16px 0 44px;background:var(--card);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--text);font-size:.92rem;outline:none;transition:border-color .15s,box-shadow .15s}
-.search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,208,0,.12)}
-.search-box input::placeholder{color:#666d7c}
-.search-box svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:999px;background:var(--card);border:1px solid rgba(255,255,255,.1);color:var(--muted);font-weight:700;font-size:.82rem;cursor:pointer;transition:all .15s}
-.chip:hover{color:var(--text);border-color:rgba(255,208,0,.35)}
-.chip.active{background:linear-gradient(180deg,#FFE066,#FFB800);color:#120D00;border-color:transparent;box-shadow:0 4px 16px rgba(255,184,0,.28);transform:translateY(-1px)}
-.chip .count{font-size:.7rem;font-weight:800;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.08)}
-.chip.active .count{background:rgba(0,0,0,.16)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;perspective:1200px}
-@media(max-width:680px){.grid{grid-template-columns:1fr}}
-.card{--accent:#FFD000;--tx:0deg;--ty:0deg;--lift:0px;--sc:1;position:relative;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(180deg,var(--card) 0%,#0f1015 100%);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);transform:perspective(1000px) rotateX(var(--tx)) rotateY(var(--ty)) translateY(var(--lift)) scale(var(--sc));transform-style:preserve-3d;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .2s,box-shadow .2s;animation:cardIn .55s cubic-bezier(.2,.8,.2,1) backwards;will-change:transform}
-@keyframes cardIn{from{opacity:0;transform:perspective(1000px) rotateX(18deg) translateY(46px) scale(.95)}}
-.card::before{content:"";position:absolute;inset:0 0 auto 0;height:2px;z-index:3;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity .25s;pointer-events:none}
-@media(hover:hover) and (pointer:fine){.card:hover{--lift:-4px;--sc:1.02;border-color:var(--accent);box-shadow:0 22px 52px rgba(0,0,0,.55),0 0 28px -8px var(--accent);transition:transform .06s linear,border-color .2s,box-shadow .2s}.card:hover::before{opacity:1}}
-.card-media{position:relative;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;background:transparent}
-.card-media img{width:auto;height:64%;max-width:62%;object-fit:contain;filter:drop-shadow(0 12px 26px rgba(0,0,0,.5));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.card:hover .card-media img{transform:scale(1.06)}
-.card-body{padding:18px;display:flex;flex-direction:column;gap:12px;flex:1;transform:translateZ(20px)}
-.card-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.cat-badge{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;white-space:nowrap;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid color-mix(in srgb,var(--accent) 40%,transparent)}
-.stock-badge{display:inline-flex;align-items:center;gap:5px;font-size:.7rem;font-weight:700;color:var(--green);white-space:nowrap}
-.stock-badge i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:block}
-.card h3{font-size:1.14rem;font-weight:800;line-height:1.18}
-.card p{color:var(--muted);font-size:.85rem;margin:0;flex:1}
-.card-tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{font-size:.68rem;font-weight:600;color:#c7ccd6;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);padding:4px 9px;border-radius:6px}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)}
-.price-hint{font-size:.76rem;color:var(--muted);font-weight:600}
-.order-btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(180deg,#FFE066,#FFB800);color:#120D00;font-weight:800;font-size:.82rem;padding:9px 16px;border-radius:10px;white-space:nowrap;transition:transform .15s,box-shadow .15s}
-.order-btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,184,0,.35)}
-.empty{grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed rgba(255,255,255,.14);border-radius:var(--r);color:var(--muted)}
-.empty a{color:var(--gold);font-weight:700;border-bottom:1px solid rgba(255,208,0,.4)}
-.steps,.features{display:grid;grid-template-columns:1fr;gap:16px;perspective:1200px}
-@media(min-width:720px){.steps,.features{grid-template-columns:repeat(3,1fr)}}
-.step,.feature{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:var(--r);padding:26px;transition:transform .3s cubic-bezier(.2,.8,.2,1),border-color .2s}
-@media(hover:hover) and (pointer:fine){.step:hover,.feature:hover{transform:translateY(-6px) rotateX(4deg);border-color:var(--bds)}}
-.step-num{font-family:'Outfit',sans-serif;font-weight:900;font-size:2.6rem;line-height:1;background:linear-gradient(180deg,#FFE066,#B36B00);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;margin-bottom:12px}
-.step h3,.feature h3{font-size:1.1rem;font-weight:800;margin-bottom:6px}
-.step p,.feature p{margin:0;color:var(--muted);font-size:.88rem}
-.feature{display:flex;flex-direction:column;gap:14px}
-.feature-icon{width:52px;height:52px;border-radius:14px;background:rgba(255,208,0,.1);border:1px solid var(--bd);display:grid;place-items:center;color:var(--gold)}
-.faq details{background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 20px;margin-bottom:10px}
-.faq details[open]{border-color:var(--bds)}
-.faq summary{cursor:pointer;font-weight:700;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:14px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";color:var(--gold);font-size:1.25rem;font-weight:700;line-height:1}
-.faq details[open] summary::after{content:"−"}
-.faq details p{margin:12px 0 0;color:var(--muted);font-size:.88rem}
-.final-cta{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(60% 80% at 50% 0%,rgba(255,196,0,.18),transparent 70%),linear-gradient(180deg,#18140A,#0E0F13);border:1px solid var(--bds);padding:clamp(36px,6vw,64px) 24px;text-align:center;transform-style:preserve-3d}
-.final-cta h2{font-size:clamp(1.9rem,4.8vw,3rem);font-weight:900;margin-bottom:12px}
-.final-cta p{color:var(--muted);max-width:44ch;margin:0 auto 26px;font-size:.96rem}
-.final-cta .actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
-footer{border-top:1px solid rgba(255,255,255,.07);padding:32px 0 40px;color:var(--muted);font-size:.82rem}
-.foot-inner{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
-.foot-inner a:hover{color:var(--gold)}
-.mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:120;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(8,8,10,.92);backdrop-filter:blur(14px);border-top:1px solid var(--bd);display:flex;gap:10px;transform:translateY(110%);transition:transform .25s}
-.mobile-bar.show{transform:translateY(0)}
-.mobile-bar .btn{flex:1;min-height:46px;padding:0 14px;font-size:.86rem}
-@media(min-width:880px){.mobile-bar{display:none}}
-@media(max-width:879px){body{padding-bottom:78px}}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#1b1c22;border:1px solid var(--bds);color:var(--text);font-size:.82rem;font-weight:600;padding:12px 18px;border-radius:12px;z-index:130;max-width:min(92vw,420px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+
+/* ===== HEADER ===== */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(4,8,18,.86);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-pfp{
+  width:42px;height:42px;border-radius:50%;overflow:hidden;flex:0 0 auto;
+  border:1.5px solid var(--blue);background:#060b16;display:grid;place-items:center;
+  box-shadow:0 0 16px rgba(43,140,255,.48), inset 0 0 10px rgba(99,190,255,.25);
+}
+.brand-pfp img,.brand-pfp svg{width:100%;height:100%;object-fit:cover}
+.brand-txt{display:flex;flex-direction:column;line-height:1.05}
+.brand-txt strong{
+  font-family:'Rajdhani',sans-serif;font-size:19px;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;
+  background:linear-gradient(180deg,#ffffff 10%,#b7dcff 55%,#3896ff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-txt small{font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:2px}
+.hnav{display:flex;align-items:center;gap:20px}
+.hnav a.link{font-size:12.5px;font-weight:600;color:var(--muted);transition:color .15s}
+.hnav a.link:hover{color:var(--cyan)}
+.dc-cta{
+  background:linear-gradient(180deg,#4db8ff,#1572d6);color:#030812;
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:.05em;text-transform:uppercase;
+  padding:8px 15px;border-radius:9px;white-space:nowrap;
+  box-shadow:0 4px 18px rgba(43,140,255,.4), inset 0 1px 0 rgba(255,255,255,.3);
+  border:1px solid rgba(170,225,255,.4);transition:transform .15s,filter .15s;
+}
+.dc-cta:hover{transform:translateY(-1px);filter:brightness(1.1)}
+@media(max-width:780px){.hnav a.link{display:none}}
+
+/* ===== HERO ===== */
+.hero{padding:28px 0 10px}
+.hero-card{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(70% 100% at 80% 0%, rgba(43,140,255,.16), transparent 60%),
+    linear-gradient(135deg, rgba(13,25,50,.92), rgba(6,11,24,.94));
+  border:1px solid var(--line2);
+  border-radius:22px;
+  padding:clamp(22px,4vw,42px);
+  display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;
+  box-shadow:0 24px 60px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.05);
+}
+.hero-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.4;
+  background:
+    radial-gradient(2px 2px at 12% 18%,#63beff 50%,transparent 100%),
+    radial-gradient(2px 2px at 86% 24%,#3ce4ff 50%,transparent 100%),
+    radial-gradient(2px 2px at 78% 84%,#63beff 50%,transparent 100%),
+    radial-gradient(2px 2px at 22% 86%,#3ce4ff 50%,transparent 100%);
+}
+@media(max-width:880px){
+  .hero-card{grid-template-columns:1fr;gap:18px;padding:20px 16px}
+  .hero-visual{order:-1}
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 11px;border-radius:999px;
+  background:rgba(43,140,255,.14);border:1px solid var(--line2);
+  color:var(--blue2);font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px;
+}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 9px var(--green);display:block}
+.hero-title{
+  font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:clamp(34px,6.4vw,64px);line-height:.92;letter-spacing:.01em;
+  text-transform:uppercase;margin:0 0 12px;
+  background:linear-gradient(180deg,#ffffff 15%,#b3d9ff 60%,#2b8cff 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(43,140,255,.25));
+}
+.hero-title span{display:block;font-size:.52em;letter-spacing:.26em;color:#8fc8ff;-webkit-text-fill-color:#8fc8ff;margin-top:4px;filter:none}
+.hero-sub{color:#a4b8d8;font-size:14px;max-width:48ch;margin:0 0 18px;line-height:1.5}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.btn-hero{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:16px;letter-spacing:.04em;text-transform:uppercase;
+  padding:11px 20px;border-radius:10px;border:0;cursor:pointer;transition:transform .15s,filter .15s,box-shadow .15s;
+}
+.btn-hero.primary{
+  background:linear-gradient(180deg,#4db8ff,#1572d6);color:#030812;
+  box-shadow:0 8px 24px rgba(43,140,255,.4), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.btn-hero.primary:hover{transform:translateY(-2px);filter:brightness(1.09)}
+.btn-hero.ghost{
+  background:rgba(9,17,36,.78);color:#dcebff;border:1px solid var(--line2);
+}
+.btn-hero.ghost:hover{border-color:var(--cyan);color:#fff}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted)}
+.hero-meta b{color:var(--text)}
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative;min-height:190px}
+.hero-rings{position:absolute;width:240px;height:240px;border-radius:50%;pointer-events:none}
+.hero-rings::before,.hero-rings::after{
+  content:"";position:absolute;inset:0;border-radius:50%;
+  border:1px solid rgba(99,190,255,.35);
+}
+.hero-rings::before{animation:spin 18s linear infinite;border-style:dashed}
+.hero-rings::after{inset:20px;border-color:rgba(43,140,255,.28)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-pfp-big{
+  position:relative;z-index:1;width:min(72vw,168px);height:min(72vw,168px);
+  border-radius:50%;object-fit:cover;border:2px solid var(--blue);
+  box-shadow:0 0 0 6px rgba(43,140,255,.12),0 0 38px rgba(43,140,255,.55);
+  background:#050b16;
+}
+.hero-float{
+  position:absolute;z-index:2;
+  background:rgba(7,14,30,.9);border:1px solid var(--line2);
+  border-radius:10px;padding:6px 10px;font-size:11px;font-weight:700;
+  color:#d8ecff;box-shadow:0 10px 24px rgba(0,0,0,.45);
+  backdrop-filter:blur(8px);
+}
+.hero-float.f1{top:8%;right:2%}
+.hero-float.f2{bottom:10%;left:0}
+.hero-float b{color:var(--cyan)}
+
+/* ===== PAYMENTS SHOWCASE ===== */
+.pay-section{margin-top:16px}
+.pay-panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:16px 18px;
+  box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04);
+}
+.pay-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:14px}
+.pay-head h2{
+  margin:0;font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:20px;letter-spacing:.1em;text-transform:uppercase;color:#d6e9ff;
+}
+.pay-head span{font-size:12px;color:var(--muted)}
+.pay-grid-showcase{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;
+}
+@media(min-width:820px){.pay-grid-showcase{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:480px){.pay-grid-showcase{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
+.pay-tile{
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;
+  padding:10px 6px;border-radius:12px;
+  background:rgba(5,10,22,.65);border:1px solid rgba(92,164,255,.14);
+  transition:transform .18s ease,border-color .18s ease,background .18s ease,box-shadow .18s ease;
+}
+.pay-tile:hover{
+  transform:translateY(-4px);
+  border-color:var(--line2);
+  background:rgba(11,22,46,.9);
+  box-shadow:0 12px 26px rgba(0,0,0,.45),0 0 22px -8px var(--blue);
+}
+.pay-visual{
+  width:54px;height:54px;border-radius:14px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 35%,rgba(43,140,255,.22),rgba(4,8,18,.9) 75%);
+  border:1px solid rgba(108,190,255,.35);
+  display:grid;place-items:center;
+  box-shadow:inset 0 0 14px rgba(43,140,255,.16);
+}
+.pay-visual.circle{border-radius:50%}
+.pay-visual img{
+  width:100%;height:100%;object-fit:cover;transform:scale(1.18);
+  transition:transform .2s ease, filter .2s ease;
+}
+.pay-visual.cleaned img{object-fit:contain;transform:scale(1.06)}
+.pay-visual.contain img{object-fit:contain;transform:scale(1.08)}
+.pay-tile:hover .pay-visual img{transform:scale(1.26)}
+.pay-visual.cleaned img:hover{transform:scale(1.12)}
+.pay-name{font-size:11px;font-weight:700;color:#e6f1ff;line-height:1.2}
+.pay-sub{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+
+/* ===== STORE LAYOUT ===== */
+.layout{display:grid;grid-template-columns:1fr;gap:18px;padding:18px 0 80px}
+@media(min-width:960px){.layout{grid-template-columns:minmax(0,1fr) 290px;align-items:start}}
+.side{display:flex;flex-direction:column;gap:14px}
+@media(min-width:960px){.side{position:sticky;top:78px}}
+
+/* CATEGORY BAR */
+.cat-bar{
+  display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin-bottom:12px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.cat-bar::-webkit-scrollbar{display:none}
+.cat-btn{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;
+  background:var(--panel);border:1px solid var(--line);color:#a9bbd9;
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13.5px;letter-spacing:.04em;text-transform:uppercase;
+  padding:8px 14px;border-radius:10px;cursor:pointer;transition:all .15s;
+}
+.cat-btn:hover{color:#fff;border-color:var(--line2)}
+.cat-btn.active{
+  background:linear-gradient(180deg,#3da7ff,#1568cb);color:#030812;border-color:transparent;
+  box-shadow:0 5px 18px rgba(43,140,255,.35);
+}
+.cat-btn .n{font-size:10.5px;background:rgba(255,255,255,.12);padding:1px 6px;border-radius:99px}
+.cat-btn.active .n{background:rgba(0,0,0,.18)}
+
+/* TOOLBAR */
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.summary{font-size:12px;color:var(--muted)}
+.tools{display:flex;gap:7px;flex:1;justify-content:flex-end;min-width:200px}
+.tools input,.tools select{
+  height:36px;background:var(--panel);border:1px solid var(--line);
+  border-radius:9px;color:var(--text);font-size:12.5px;padding:0 11px;outline:none;
+}
+.tools input{flex:1;min-width:0}
+.tools input:focus,.tools select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(43,140,255,.14)}
+
+/* PRODUCT GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:14px;display:flex;flex-direction:column;gap:9px;
+  position:relative;overflow:hidden;
+  transition:border-color .18s,transform .18s,box-shadow .18s,background .18s;
+}
+.card::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(99,190,255,.75),transparent);
+  opacity:0;transition:opacity .2s;
+}
+.card:hover{
+  transform:translateY(-3px);
+  border-color:var(--line2);
+  background:rgba(13,24,48,.9);
+  box-shadow:0 16px 36px rgba(0,0,0,.45),0 0 24px -12px var(--blue);
+}
+.card:hover::before{opacity:1}
+.card-top{display:flex;align-items:flex-start;gap:11px}
+.p-icon{
+  width:44px;height:44px;border-radius:11px;background:#040914;
+  border:1px solid var(--line);display:grid;place-items:center;padding:8px;flex:0 0 auto;
+}
+.p-icon img{width:100%;height:100%;object-fit:contain}
+.p-title-wrap{flex:1;min-width:0}
+.p-eyebrow{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue2)}
+.p-title{font-size:14.5px;font-weight:700;line-height:1.22;margin:2px 0 0;color:#f4f9ff}
+.p-stock{
+  font-size:10.5px;font-weight:700;white-space:nowrap;color:var(--green);
+  display:inline-flex;align-items:center;gap:5px;background:rgba(62,207,114,.09);
+  border:1px solid rgba(62,207,114,.25);padding:3px 7px;border-radius:99px;
+}
+.p-stock i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+.p-desc{margin:0;font-size:11.8px;color:var(--muted);line-height:1.38}
+
+/* TIER SCROLLER */
+.tiers-wrap{
+  display:flex;gap:6px;overflow-x:auto;padding:3px 2px 5px;margin-top:2px;
+  scrollbar-width:thin;scrollbar-color:#254473 transparent;
+}
+.tiers-wrap::-webkit-scrollbar{height:5px}
+.tiers-wrap::-webkit-scrollbar-thumb{background:#254473;border-radius:99px}
+.tier{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  background:#050a15;border:1px solid rgba(92,164,255,.2);color:#c7d9f5;
+  font-size:11px;font-weight:600;padding:5px 8px;border-radius:7px;cursor:pointer;
+  transition:all .12s;
+}
+.tier b{font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#fff}
+.tier:hover{border-color:var(--line2);color:#fff}
+.tier.sel{
+  background:rgba(43,140,255,.2);border-color:var(--blue);color:#fff;
+  box-shadow:0 0 0 1px rgba(99,190,255,.4) inset;
+}
+.tier.sel b{color:var(--cyan)}
+
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:10px;border-top:1px solid var(--line);margin-top:auto;
+}
+.price-box{display:flex;flex-direction:column;line-height:1.1}
+.price-box .lbl{font-size:10px;color:var(--dim);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.price-box .val{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:var(--cyan)}
+.add-btn{
+  background:linear-gradient(180deg,#4db8ff,#1572d6);color:#030812;border:0;border-radius:9px;
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+  padding:8px 13px;cursor:pointer;white-space:nowrap;
+  box-shadow:0 4px 16px rgba(43,140,255,.3), inset 0 1px 0 rgba(255,255,255,.3);
+  transition:transform .14s,filter .14s;
+}
+.add-btn:hover{transform:translateY(-1px);filter:brightness(1.09)}
+.empty{grid-column:1/-1;text-align:center;padding:40px 18px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted);font-size:13px}
+.empty a{color:var(--cyan);font-weight:700}
+
+/* SIDE CARDS */
+.side-card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;
+  box-shadow:0 10px 26px rgba(0,0,0,.25);
+}
+.side-card h4{
+  margin:0 0 10px;font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#b9d4f8;
+}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.steps li{display:flex;gap:9px;font-size:12px;color:var(--muted);line-height:1.38}
+.steps b{color:var(--text);display:block;font-size:12.5px}
+.steps .n{
+  width:20px;height:20px;border-radius:50%;background:#050a15;border:1px solid var(--line2);
+  display:grid;place-items:center;font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:11px;color:var(--cyan);flex:0 0 auto;margin-top:1px;
+}
+.log{display:flex;flex-direction:column;gap:8px}
+.log-item{display:flex;gap:8px;font-size:11.5px;line-height:1.35;color:var(--muted)}
+.log-item time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);flex:0 0 auto;padding-top:1px}
+.log-item b{color:var(--text)}
+.vouch{font-size:12px;color:var(--muted);line-height:1.45;margin:0}
+.vouch b{color:var(--text)}
+.vouch .st{color:var(--cyan);font-size:11px;letter-spacing:1px}
+.side-link{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--cyan);padding-top:8px}
+
+/* REVIEWS & FAQ */
+.bottom-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:20px}
+@media(min-width:840px){.bottom-grid{grid-template-columns:1fr 1fr}}
+.section-panel{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px;
+}
+.section-panel h2{
+  margin:0 0 14px;font-family:'Rajdhani',sans-serif;font-weight:700;
+  font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:#d6e9ff;
+}
+.reviews{display:flex;flex-direction:column;gap:12px}
+.review{
+  background:#050a15;border:1px solid var(--line);border-radius:10px;padding:11px 12px;
+}
+.review-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.review-top b{font-size:12.5px;color:var(--blue2)}
+.review-top .st{color:var(--cyan);font-size:11px;letter-spacing:1px}
+.review p{margin:0;font-size:12px;color:var(--muted);line-height:1.4}
+details{background:#050a15;border:1px solid var(--line);border-radius:10px;padding:11px 13px;margin-bottom:8px}
+details[open]{border-color:var(--line2)}
+summary{cursor:pointer;font-size:13px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--cyan);font-weight:700}
+details[open] summary::after{content:"−"}
+details p{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--dim);font-size:11.5px;position:relative;z-index:1}
+.foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.foot a{color:var(--blue2);font-weight:600}
+
+/* TRAY BAR */
+.tray{
+  position:fixed;left:12px;right:12px;bottom:12px;z-index:80;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(10,21,44,.94);border:1px solid var(--line2);border-radius:14px;
+  padding:10px 14px;box-shadow:0 16px 42px rgba(0,0,0,.75),0 0 24px -8px var(--blue);
+  backdrop-filter:blur(14px);
+  transform:translateY(130%);transition:transform .24s cubic-bezier(.2,.8,.2,1);
+}
+.tray.show{transform:translateY(0)}
+@media(min-width:760px){.tray{left:auto;right:22px;bottom:22px;width:350px}}
+.tray-info{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.tray-info b{font-size:11.5px;color:var(--muted)}
+.tray-info span{font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:var(--cyan)}
+.tray-btn{
+  background:linear-gradient(180deg,#4db8ff,#1572d6);color:#030812;border:0;border-radius:9px;
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:.04em;text-transform:uppercase;
+  padding:9px 14px;cursor:pointer;white-space:nowrap;
+}
+.tray-btn:hover{filter:brightness(1.09)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(1,4,12,.82);display:none;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(6px)}
+.modal.open{display:flex}
+.sheet{
+  width:min(460px,100%);max-height:90vh;overflow:auto;
+  background:#091326;border:1px solid var(--line2);border-radius:16px;padding:18px;position:relative;
+  box-shadow:0 24px 70px rgba(0,0,0,.8);
+}
+.sheet-x{position:absolute;top:10px;right:12px;background:transparent;border:0;color:var(--muted);font-size:22px;line-height:1;cursor:pointer}
+.sheet-x:hover{color:#fff}
+.sheet-head{display:flex;gap:10px;align-items:center;padding-right:24px;margin-bottom:12px}
+.sheet-head h3{margin:0;font-family:'Rajdhani',sans-serif;font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.sheet-head small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px}
+.sheet-body{display:flex;flex-direction:column;gap:8px}
+.tray-line{
+  display:flex;justify-content:space-between;gap:10px;align-items:center;
+  background:#040914;border:1px solid var(--line);border-radius:10px;padding:10px 11px;
+}
+.tray-line b{display:block;font-size:12.5px}
+.tray-line small{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.tray-line .pr{font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:700;color:var(--cyan);white-space:nowrap}
+.qty-row{display:flex;align-items:center;gap:5px}
+.qty-row button{
+  width:23px;height:23px;border-radius:6px;background:#0d1d38;border:1px solid var(--line);
+  color:var(--text);cursor:pointer;font-weight:700;line-height:1;padding:0;
+}
+.qty-row button:hover{border-color:var(--cyan);color:var(--cyan)}
+.qty-row span{font-family:'JetBrains Mono',monospace;font-size:11.5px;min-width:14px;text-align:center}
+.tray-line .rm{background:none;border:0;color:var(--red);font-size:10.5px;font-weight:700;cursor:pointer;padding:0}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--muted)}
+.field input,.field select{
+  background:#040914;border:1px solid var(--line);border-radius:8px;
+  color:var(--text);font-size:12.5px;padding:9px;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--blue)}
+.field input.bad{border-color:var(--red)}
+.total-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0 0;font-size:13px;color:var(--muted)}
+.total-row b{font-family:'JetBrains Mono',monospace;font-size:18px;color:var(--cyan)}
+.btn-main{
+  width:100%;background:linear-gradient(180deg,#4db8ff,#1572d6);color:#030812;border:0;border-radius:10px;
+  font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:.04em;text-transform:uppercase;
+  padding:12px;cursor:pointer;
+}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-alt{
+  width:100%;background:transparent;border:1px solid var(--line2);color:var(--text);
+  font-weight:600;font-size:12.5px;padding:11px;border-radius:10px;cursor:pointer;margin-top:6px;
+}
+.btn-alt:hover{border-color:var(--cyan);color:var(--cyan)}
+.summary-box{
+  background:#040914;border:1px solid var(--line);border-radius:10px;padding:11px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;line-height:1.55;
+  color:#cfe0ff;white-space:pre-wrap;margin:4px 0;
+}
+.note{font-size:11px;color:var(--muted);line-height:1.4;margin:4px 0 0}
+
+/* TOAST */
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translate(-50%,14px);z-index:150;
+  background:#0d1f3d;border:1px solid var(--cyan);color:#fff;
+  font-size:12px;font-weight:600;padding:10px 15px;border-radius:10px;
+  opacity:0;pointer-events:none;transition:all .2s;box-shadow:0 10px 28px rgba(0,0,0,.65);
+}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.emblem-img,.emblem-fallback,.emblem-glow,.live-dot,.scroll-hint svg,.marquee-track{animation:none}.card,.btn,.order-btn,.mobile-bar,.step,.feature{transition:none}.card{animation:none}.reveal{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
-<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
-<div class="ticker"><span>⚡ Instant delivery • Fully stocked • 24/7 ticket support</span></div>
-<header class="nav">
-  <div class="wrap nav-inner">
+
+<div class="topbar">
+  <div class="wrap">
+    <div><span class="live-dot"></span><b>STORE ONLINE</b> · Instant delivery · 24/7 tickets · norva-store.com</div>
+    <div>Discord: <b>discord.gg/fbbpq542xf</b></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap hrow">
     <a class="brand" href="#top">
-      <span class="brand-badge">
-        <img id="navLogo" class="hide" alt="Norva Store logo" referrerpolicy="no-referrer">
-        <svg id="navLogoFallback" class="hide" viewBox="0 0 40 40"><rect width="40" height="40" fill="#0b0c10"/><path d="M21 5 L11 22 L18 22 L15 35 L29 17 L21 17 Z" fill="#FFD000"/></svg>
+      <span class="brand-pfp">
+        <img class="logo-img hide" alt="Norva Store" referrerpolicy="no-referrer">
+        <svg class="logo-fb hide" viewBox="0 0 120 120">
+          <defs>
+            <radialGradient id="bgG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#132b54"/><stop offset="1" stop-color="#040812"/></radialGradient>
+            <linearGradient id="slvG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#93a7c4"/></linearGradient>
+          </defs>
+          <circle cx="60" cy="60" r="58" fill="url(#bgG)" stroke="#2b9aff" stroke-width="3"/>
+          <path d="M44 22l8-7 8 6 8-6 8 7-5 6 4 7-7 2H48l-7-2 4-7z" fill="url(#slvG)"/>
+          <path d="M60 18l3.5 7-3.5 5-3.5-5z" fill="#2b9aff"/>
+          <text x="60" y="64" text-anchor="middle" font-family="Rajdhani,Arial" font-weight="900" font-size="26" fill="url(#slvG)">NORVA</text>
+          <text x="60" y="80" text-anchor="middle" font-family="Rajdhani,Arial" font-weight="700" font-size="13" letter-spacing="2" fill="#89c9ff">STORE</text>
+        </svg>
       </span>
-      <span class="brand-name">NORVA STORE</span>
+      <span class="brand-txt">
+        <strong>Norva Store</strong>
+        <small>instant digital goods</small>
+      </span>
     </a>
-    <nav class="nav-links">
-      <a href="#stock">Stock</a>
-      <a href="#how">How it works</a>
-      <a href="#why">Why Norva</a>
-      <a href="#faq">FAQ</a>
+    <nav class="hnav">
+      <a class="link" href="#stock">Stock</a>
+      <a class="link" href="#payments">Payments</a>
+      <a class="link" href="#reviews">Vouches</a>
+      <a class="link" href="#faq">FAQ</a>
+      <a class="dc-cta" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">Open Ticket</a>
     </nav>
-    <a class="nav-cta" data-discord href="#">Open Ticket</a>
   </div>
 </header>
-<main id="top">
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
   <section class="hero">
-    <div class="hero-glow"></div><div class="hero-floor"></div>
-    <div class="hero-orb o1"></div><div class="hero-orb o2"></div><div class="hero-orb o3"></div>
-    <div class="hero-inner">
+    <div class="hero-card">
       <div>
-        <div class="hero-pill"><span class="live-dot"></span> Restocked &amp; live</div>
-        <h1>Premium stock.<br><span class="gold">Instant tickets.</span></h1>
-        <p class="hero-sub">Discord boosting, gift cards, games and VPNs — all stocked and delivered through one fast ticket in Norva Store.</p>
+        <div class="hero-badge"><i></i> Verified seller · 24/7 online</div>
+        <h1 class="hero-title">Norva Store <span>Boost · Cards · Bots · VPN</span></h1>
+        <p class="hero-sub">
+          Real prices, live stock and instant delivery through your Discord ticket. Discord members, server boosts, Twitch/YouTube growth, gift cards, games, VPNs and custom bots.
+        </p>
         <div class="hero-actions">
-          <a class="btn btn-gold" data-discord href="#">⚡ Open a ticket</a>
-          <a class="btn btn-dark" href="#stock">Browse stock</a>
+          <a class="btn-hero primary" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">⚡ Open Discord Ticket</a>
+          <a class="btn-hero ghost" href="#stock">Browse Stock &amp; Prices</a>
         </div>
-        <a href="#stock" class="scroll-hint"><span>Scroll to explore</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="hero-meta">
+          <span><b>4.9/5</b> rating</span>
+          <span><b>1,200+</b> orders delivered</span>
+          <span>Delivery <b>1–10 min</b></span>
+          <span>Pay: <b>Crypto &amp; Gift Cards</b></span>
+        </div>
       </div>
-      <div class="emblem-wrap">
-        <div class="emblem-glow"></div>
-        <img id="heroLogo" class="emblem-img hide" alt="Norva Store emblem" referrerpolicy="no-referrer">
-        <svg id="heroFallback" class="emblem-fallback hide" viewBox="0 0 420 420">
+
+      <div class="hero-visual">
+        <div class="hero-rings"></div>
+        <img class="hero-pfp-big logo-img hide" alt="Norva Store" referrerpolicy="no-referrer">
+        <svg class="hero-pfp-big logo-fb hide" viewBox="0 0 120 120">
           <defs>
-            <radialGradient id="hG1" cx="50%" cy="42%" r="58%"><stop offset="0%" stop-color="#FFE98A"/><stop offset="45%" stop-color="#FFC400"/><stop offset="100%" stop-color="#6B3B00"/></radialGradient>
-            <linearGradient id="hG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FFF7CC"/><stop offset="100%" stop-color="#FFB800"/></linearGradient>
+            <radialGradient id="bgG2" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#132b54"/><stop offset="1" stop-color="#040812"/></radialGradient>
+            <linearGradient id="slvG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#93a7c4"/></linearGradient>
           </defs>
-          <circle cx="210" cy="200" r="176" fill="#0B0C10" stroke="#FFD000" stroke-width="5"/>
-          <circle cx="210" cy="200" r="150" fill="url(#hG1)" opacity=".18"/>
-          <path d="M210 55 L150 185 L196 185 L164 325 L270 165 L218 165 Z" fill="url(#hG2)" opacity=".92"/>
-          <path d="M104 120 L148 186 L92 170 Z" fill="#FFD000" opacity=".7"/>
-          <path d="M316 120 L272 186 L328 170 Z" fill="#FFD000" opacity=".7"/>
-          <text x="210" y="378" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="900" font-size="34" fill="#FFD000" letter-spacing="2">NORVA STORE</text>
+          <circle cx="60" cy="60" r="58" fill="url(#bgG2)" stroke="#2b9aff" stroke-width="3"/>
+          <path d="M44 22l8-7 8 6 8-6 8 7-5 6 4 7-7 2H48l-7-2 4-7z" fill="url(#slvG2)"/>
+          <path d="M60 18l3.5 7-3.5 5-3.5-5z" fill="#2b9aff"/>
+          <text x="60" y="64" text-anchor="middle" font-family="Rajdhani,Arial" font-weight="900" font-size="26" fill="url(#slvG2)">NORVA</text>
+          <text x="60" y="80" text-anchor="middle" font-family="Rajdhani,Arial" font-weight="700" font-size="13" letter-spacing="2" fill="#89c9ff">STORE</text>
         </svg>
+        <div class="hero-float f1">⚡ <b>Instant</b> delivery</div>
+        <div class="hero-float f2">★ <b>4.9/5</b> vouched</div>
       </div>
     </div>
   </section>
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>Discord Boosting</span><span>Gift Cards</span><span>Steam Games</span><span>VPNs</span><span>GTA VI</span><span>Twitch</span><span>YouTube</span>
-      <span>Discord Boosting</span><span>Gift Cards</span><span>Steam Games</span><span>VPNs</span><span>GTA VI</span><span>Twitch</span><span>YouTube</span>
-    </div>
-  </div>
-  <section id="stock" class="sec">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <span class="sec-kicker">Live inventory</span>
-        <h2>Current stock</h2>
-        <p>Every item below is stocked right now — real brand logos, no backgrounds, one ticket to order.</p>
+
+  <!-- PAYMENTS SHOWCASE -->
+  <section class="pay-section" id="payments">
+    <div class="pay-panel">
+      <div class="pay-head">
+        <h2>Payment Methods</h2>
+        <span>Cryptocurrency &amp; Gift Cards · backgrounds removed · Instant Delivery · 24/7 Support</span>
       </div>
-      <div class="controls reveal">
-        <label class="search-box">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-          <input id="search" type="search" placeholder="Search stock — Robux, Nord, boosts…" autocomplete="off">
-        </label>
-        <div class="chips" id="chips" role="tablist"></div>
-      </div>
-      <div class="grid" id="grid"></div>
+      <div class="pay-grid-showcase" id="payShowcase"></div>
     </div>
   </section>
-  <section id="how" class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-kicker">Simple process</span><h2>How it works</h2></div>
-      <div class="steps">
-        <div class="step reveal"><div class="step-num">01</div><h3>Join the Discord</h3><p>Click any ticket button on this page to enter the Norva Store server.</p></div>
-        <div class="step reveal"><div class="step-num">02</div><h3>Open a ticket</h3><p>Tell us what you want from the stock list and confirm the price.</p></div>
-        <div class="step reveal"><div class="step-num">03</div><h3>Get your order</h3><p>Pay inside the ticket and receive your items fast.</p></div>
-      </div>
-    </div>
-  </section>
-  <section id="why" class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-kicker">The Norva difference</span><h2>Why Norva Store</h2></div>
-      <div class="features">
-        <div class="feature reveal"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg></div><h3>Instant delivery</h3><p>Most orders land within minutes of payment confirmation.</p></div>
-        <div class="feature reveal"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Fully stocked</h3><p>Everything listed is live and available right now.</p></div>
-        <div class="feature reveal"><div class="feature-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>24/7 tickets</h3><p>Our Discord ticket channel never sleeps.</p></div>
-      </div>
-    </div>
-  </section>
-  <section id="faq" class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="sec-head reveal"><span class="sec-kicker">Good to know</span><h2>Questions</h2></div>
-      <div class="faq reveal">
-        <details><summary>Where do I see prices?</summary><p>Prices are confirmed inside your ticket in 𝐍𝐨𝐫𝐯𝐚 𝐒𝐭𝐨𝐫𝐞✧〡𝖳ickets.</p></details>
-        <details><summary>How fast is delivery?</summary><p>Gift cards, games and VPNs are usually delivered shortly after payment is confirmed.</p></details>
-        <details><summary>What boosting amounts are available?</summary><p>Discord offline and online members from 100 up to 30,000. Twitch and YouTube boosting is available.</p></details>
-        <details><summary>Is everything in stock?</summary><p>Yes — everything listed is currently stocked.</p></details>
-      </div>
-    </div>
-  </section>
-  <section class="sec" style="padding-top:0">
-    <div class="wrap">
-      <div class="final-cta reveal">
-        <h2>Ready to order?</h2>
-        <p>Open a ticket in the Norva Store Discord and we'll sort you out.</p>
-        <div class="actions">
-          <a class="btn btn-gold" data-discord href="#">⚡ Open a ticket</a>
-          <a class="btn btn-dc" data-discord href="#">Join Discord</a>
+
+  <!-- STORE -->
+  <div class="layout" id="stock">
+    <div>
+      <div class="cat-bar" id="catBar" role="tablist" aria-label="Stock categories"></div>
+
+      <div class="toolbar">
+        <div class="summary" id="stockSummary"></div>
+        <div class="tools">
+          <input id="search" type="search" placeholder="Search stock — boosts, vbucks, vpn..." aria-label="Search stock">
+          <select id="sort" aria-label="Sort stock">
+            <option value="pop">Popular</option>
+            <option value="low">Price ↑</option>
+            <option value="high">Price ↓</option>
+          </select>
         </div>
       </div>
+
+      <div class="grid" id="grid"></div>
+
+      <!-- REVIEWS + FAQ -->
+      <div class="bottom-grid" style="margin-top:18px">
+        <section class="section-panel" id="reviews">
+          <h2>Vouches / Reviews</h2>
+          <div class="reviews">
+            <div class="review">
+              <div class="review-top"><b>@m7md</b><span class="st">★★★★★</span></div>
+              <p>Copped 14 boosts + 5k offline members. Delivered in 4 mins, super smooth ticket.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><b>@zeyad</b><span class="st">★★★★★</span></div>
+              <p>10k offline members stayed for weeks, zero drop. Best price I found.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><b>@kareem</b><span class="st">★★★★★</span></div>
+              <p>5,000 Robux delivered fast, payment with LTC took like 2 minutes.</p>
+            </div>
+            <div class="review">
+              <div class="review-top"><b>@omar</b><span class="st">★★★★★</span></div>
+              <p>NordVPN for $4.99 worked first try. Definitely buying again.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-panel" id="faq">
+          <h2>Questions / FAQ</h2>
+          <details open>
+            <summary>How do I order?</summary>
+            <p>Pick a pack, click Add to Order, open the tray, enter your Discord username and generate your ticket message. Paste it inside the Norva Store Discord ticket.</p>
+          </details>
+          <details>
+            <summary>What payment methods do you accept?</summary>
+            <p>Litecoin (LTC), Bitcoin (BTC), Ethereum (ETH), and gift cards (Xbox, Netflix, Nintendo, Steam, PlayStation, Apple).</p>
+          </details>
+          <details>
+            <summary>How fast is delivery?</summary>
+            <p>Gift cards, games, bots and VPNs are usually 1–10 minutes after payment. Discord boosting depends on order size.</p>
+          </details>
+          <details>
+            <summary>Are custom amounts available?</summary>
+            <p>Yes — for Discord members, Twitch followers, boosts or custom bots just open a ticket and tell us the exact amount.</p>
+          </details>
+          <details>
+            <summary>Do you have GTA VI and Steam Games?</summary>
+            <p>Yes — GTA VI is $54.99 and Steam games are stocked; Steam prices are confirmed inside your ticket.</p>
+          </details>
+        </section>
+      </div>
     </div>
-  </section>
+
+    <!-- SIDEBAR -->
+    <aside class="side">
+      <div class="side-card">
+        <h4>How to buy</h4>
+        <ol class="steps">
+          <li><span class="n">1</span><div><b>Pick your packs</b>Select tiers and click Add to Order.</div></li>
+          <li><span class="n">2</span><div><b>Generate ticket message</b>We build a clean order summary for you.</div></li>
+          <li><span class="n">3</span><div><b>Paste in Discord</b>Open Norva Store ticket and staff delivers instantly.</div></li>
+        </ol>
+      </div>
+
+      <div class="side-card">
+        <h4>Restock log</h4>
+        <div class="log">
+          <div class="log-item"><time>Now</time><div><b>Prices updated</b> Exact 500–30k tables live</div></div>
+          <div class="log-item"><time>23:14</time><div><b>Discord Boosting</b> 500–30k online/offline restocked</div></div>
+          <div class="log-item"><time>21:48</time><div><b>V-Bucks &amp; Robux</b> restocked</div></div>
+          <div class="log-item"><time>20:10</time><div><b>VPNs</b> all $3.99 · NordVPN $4.99</div></div>
+          <div class="log-item"><time>18:33</time><div><b>GTA VI</b> stocked at $54.99</div></div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h4>Need help?</h4>
+        <p class="vouch">Open a ticket in our Discord — support is online <b>24/7</b> for custom orders, restocks and payment help.</p>
+        <a class="side-link" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">
+          <span>discord.gg/fbbpq542xf</span><span>→</span>
+        </a>
+      </div>
+    </aside>
+  </div>
+
 </main>
+
 <footer>
-  <div class="wrap foot-inner">
-    <span>© <span id="year"></span> Norva Store. All rights reserved.</span>
-    <a data-discord href="#">Discord</a>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> Norva Store · norva-store.com · Instant delivery · 24/7 support</span>
+    <a href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">discord.gg/fbbpq542xf</a>
   </div>
 </footer>
-<div class="mobile-bar" id="mobileBar">
-  <a class="btn btn-dc" data-discord href="#">Discord</a>
-  <a class="btn btn-gold" data-discord href="#">Open Ticket ⚡</a>
+
+<div class="tray" id="trayBar">
+  <div class="tray-info">
+    <b id="trayInfo">0 items</b>
+    <span id="traySum">$0.00</span>
+  </div>
+  <button class="tray-btn" id="trayOpen" type="button">View Order</button>
 </div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <button class="sheet-x" id="modalX" aria-label="Close">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
 (function(){
-'use strict';
-const DISCORD_URL="https://discord.gg/fbbpq542xf";
-const SERVER_PFP="https://cdn.discordapp.com/attachments/1573702534701383820/1583923549700366496/background-1.png?ex=6b2978c2&is=6b282742&hm=150658f5dbd18d566c4175a51ac36e14c7ad189dee9d90fc02b25168444c9b1f&";
-const LOGO_SOURCES=[SERVER_PFP,"norva-logo.png"];
-const HOVER_OK=window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-function wireDiscord(){document.querySelectorAll('[data-discord]').forEach(a=>{a.setAttribute('href',DISCORD_URL);a.setAttribute('target','_blank');a.setAttribute('rel','noopener')})}
-function loadBrandImage(imgEl,fallbackEl){if(!imgEl)return;let i=0;function next(){if(i>=LOGO_SOURCES.length){imgEl.classList.add('hide');if(fallbackEl)fallbackEl.classList.remove('hide');return}const url=LOGO_SOURCES[i++];const p=new Image();p.referrerPolicy='no-referrer';p.onload=()=>{imgEl.src=url;imgEl.classList.remove('hide');if(fallbackEl)fallbackEl.classList.add('hide')};p.onerror=next;p.src=url}next()}
-loadBrandImage(document.getElementById('navLogo'),document.getElementById('navLogoFallback'));
-loadBrandImage(document.getElementById('heroLogo'),document.getElementById('heroFallback'));
-document.getElementById('year').textContent=new Date().getFullYear();
-function svgURI(svg){return 'data:image/svg+xml;utf8,'+encodeURIComponent(svg).replace(/'/g,'%27')}
-const BOOST_SVG=svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="bgrad" x1="15%" y1="15%" x2="85%" y2="85%"><stop offset="0%" stop-color="#FFC7FF"/><stop offset="45%" stop-color="#FF73FA"/><stop offset="100%" stop-color="#B817B0"/></linearGradient></defs><path d="M32 5 C 33.5 23 40 29.5 58 31 C 40 32.5 33.5 39 32 57 C 30.5 39 24 32.5 6 31 C 24 29.5 30.5 23 32 5 Z" fill="url(#bgrad)"/><path d="M49 8 C 49.6 13 51 14.4 56 15 C 51 15.6 49.6 17 49 22 C 48.4 17 47 15.6 42 15 C 47 14.4 48.4 13 49 8 Z" fill="#FFA8FF"/><circle cx="14" cy="46" r="2.2" fill="#FFA8FF" opacity="0.9"/></svg>');
-const XBOX_SVG=svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#107C10"/><path d="M19 18c9 6 17 14 26 28M45 18c-9 6-17 14-26 28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>');
-const VBUCKS_SVG=svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#5B8CFF" stroke-width="5"/><path d="M20 18l12 28 12-28" fill="none" stroke="#5B8CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>');
-const CYBERGHOST_SVG=svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 10C19 10 11 21 11 34v18l6-4 5 4 5-4 6 4 6-4 5 4 5-4 6 4V34C53 21 45 10 32 10zm-8 24a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm16 0a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" fill="#FACC15"/></svg>');
-const IPVANISH_SVG=svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 6L11 15v17c0 14 9 24 21 28 12-4 21-14 21-28V15L32 6z" fill="none" stroke="#22D3EE" stroke-width="4"/><circle cx="32" cy="29" r="6" fill="#22D3EE"/><path d="M22 46l20-22" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/></svg>');
-function initialsArt(name,accent){const w=name.replace(/[^A-Za-z0-9 ]/g,'').trim().split(/\s+/);const ini=(w.length>1?w[0][0]+w[1][0]:name.slice(0,2)).toUpperCase();return svgURI('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 160"><text x="100" y="100" text-anchor="middle" font-family="Outfit,Arial,sans-serif" font-weight="900" font-size="72" fill="'+accent+'">'+ini+'</text></svg>')}
-window.__imgFail=function(el,fb){el.onerror=null;el.src=fb};
-const CATEGORIES=[{key:'all',label:'All stock'},{key:'boosting',label:'Social Boosting'},{key:'giftcards',label:'Gift Cards'},{key:'games',label:'Games'},{key:'vpn',label:'VPNs'}];
-const PRODUCTS=[
-{cat:'boosting',accent:'#818CF8',name:'Discord Offline Members',desc:'100 – 30,000 offline members added to your server.',tags:['100–30k','Instant start'],img:'https://cdn.simpleicons.org/discord/818CF8'},
-{cat:'boosting',accent:'#5865F2',name:'Discord Online Members',desc:'100 – 30,000 online members added to your server.',tags:['100–30k','Online'],img:'https://cdn.simpleicons.org/discord/5865F2'},
-{cat:'boosting',accent:'#FF73FA',name:'Discord Server Boosts',desc:'Push your server level up with instant boosts.',tags:['Level up','Instant'],img:BOOST_SVG,fallback:BOOST_SVG},
-{cat:'boosting',accent:'#A970FF',name:'Twitch Boosting',desc:'Views, followers and viewers for your Twitch channel.',tags:['Views','Followers'],img:'https://cdn.simpleicons.org/twitch/9146FF'},
-{cat:'boosting',accent:'#FF3B30',name:'YouTube Boosting',desc:'Subscribers, views and likes for your YouTube channel.',tags:['Subs','Views'],img:'https://cdn.simpleicons.org/youtube/FF0000'},
-{cat:'giftcards',accent:'#E2E8F0',name:'Apple iTunes Gift Card',desc:'iTunes / App Store credit, stocked and ready.',tags:['Stocked','Any region'],img:'https://cdn.simpleicons.org/apple/FFFFFF'},
-{cat:'giftcards',accent:'#5B8CFF',name:'Fortnite V-Bucks',desc:'V-Bucks for Fortnite, any amount you need.',tags:['Stocked','Any amount'],img:'https://cdn.simpleicons.org/fortnite/5B8CFF',fallback:VBUCKS_SVG},
-{cat:'giftcards',accent:'#E2231A',name:'Robux',desc:'Robux top-ups for your Roblox account.',tags:['Stocked','Fast'],img:'https://cdn.simpleicons.org/roblox/E2231A'},
-{cat:'giftcards',accent:'#4EA3FF',name:'eBay Gift Card',desc:'eBay credit — ready to use.',tags:['Stocked'],img:'https://cdn.simpleicons.org/ebay/FFFFFF'},
-{cat:'giftcards',accent:'#0070D1',name:'PlayStation Gift Card',desc:'PSN credit for games, DLC and subscriptions.',tags:['Stocked','PSN'],img:'https://cdn.simpleicons.org/playstation/0070D1'},
-{cat:'giftcards',accent:'#107C10',name:'Xbox Gift Card',desc:'Xbox / Microsoft credit, any region.',tags:['Stocked','Xbox'],img:XBOX_SVG,fallback:XBOX_SVG},
-{cat:'giftcards',accent:'#66C0F4',name:'Steam Gift Card',desc:'Steam wallet credit, stocked and fast.',tags:['Stocked','Steam'],img:'https://cdn.simpleicons.org/steam/66C0F4'},
-{cat:'games',accent:'#4AA3FF',name:'Steam Games',desc:'A stocked range of Steam titles — ask for the current list.',tags:['Stocked','Ask in ticket'],img:'https://cdn.simpleicons.org/steam/66C0F4'},
-{cat:'games',accent:'#FCAF17',name:'GTA VI',desc:'Grand Theft Auto VI — currently stocked.',tags:['Stocked','Hot'],img:'https://cdn.simpleicons.org/rockstargames/FCAF17'},
-{cat:'vpn',accent:'#D2943A',name:'Mullvad VPN',desc:'Privacy-first VPN subscription.',tags:['Stocked','Privacy'],img:'https://cdn.simpleicons.org/mullvad/D2943A'},
-{cat:'vpn',accent:'#22D3EE',name:'IPVanish VPN',desc:'Fast, reliable VPN subscription.',tags:['Stocked'],img:IPVANISH_SVG,fallback:IPVANISH_SVG},
-{cat:'vpn',accent:'#DA3940',name:'ExpressVPN',desc:'Premium VPN subscription.',tags:['Stocked','Premium'],img:'https://cdn.simpleicons.org/expressvpn/DA3940'},
-{cat:'vpn',accent:'#FACC15',name:'CyberGhost VPN',desc:'VPN subscription, multiple devices.',tags:['Stocked','Multi-device'],img:CYBERGHOST_SVG,fallback:CYBERGHOST_SVG},
-{cat:'vpn',accent:'#8B5CF6',name:'Proton VPN',desc:'Secure VPN subscription.',tags:['Stocked','Secure'],img:'https://cdn.simpleicons.org/protonvpn/8B5CF6'},
-{cat:'vpn',accent:'#4687FF',name:'NordVPN',desc:'Popular VPN subscription.',tags:['Stocked','Popular'],img:'https://cdn.simpleicons.org/nordvpn/4687FF'},
-{cat:'vpn',accent:'#178A80',name:'Surfshark VPN',desc:'Unlimited-device VPN subscription.',tags:['Stocked','Unlimited'],img:'https://cdn.simpleicons.org/surfshark/178A80'}
-];
-const grid=document.getElementById('grid'),chips=document.getElementById('chips'),search=document.getElementById('search');
-let activeCat='all';
-const labelFor=k=>{const f=CATEGORIES.find(c=>c.key===k);return f?f.label:k};
-const countFor=k=>k==='all'?PRODUCTS.length:PRODUCTS.filter(p=>p.cat===k).length;
-function renderChips(){chips.innerHTML=CATEGORIES.map(c=>'<button type="button" class="chip'+(c.key===activeCat?' active':'')+'" data-cat="'+c.key+'">'+c.label+'<span class="count">'+countFor(c.key)+'</span></button>').join('')}
-function attachCardTilt(){if(!HOVER_OK||REDUCED)return;grid.querySelectorAll('.card').forEach(card=>{card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.setProperty('--tx',(-(y)*12).toFixed(2)+'deg');card.style.setProperty('--ty',((x)*12).toFixed(2)+'deg')});card.addEventListener('mouseleave',()=>{card.style.setProperty('--tx','0deg');card.style.setProperty('--ty','0deg')})})}
-function renderGrid(){const q=search.value.trim().toLowerCase();const list=PRODUCTS.filter(p=>{const okCat=activeCat==='all'||p.cat===activeCat;const hay=(p.name+' '+p.desc+' '+labelFor(p.cat)+' '+p.tags.join(' ')).toLowerCase();return okCat&&(!q||hay.includes(q))});if(!list.length){grid.innerHTML='<div class="empty">No stock matches that search. <a data-discord href="#">Open a ticket</a> and we\'ll check for you.</div>';wireDiscord();return}grid.innerHTML=list.map((p,i)=>{const acc=p.accent||'#FFD000',fb=p.fallback||initialsArt(p.name,acc);return '<article class="card" style="--accent:'+acc+';animation-delay:'+Math.min(i*50,400)+'ms"><div class="card-media"><img src="'+p.img+'" alt="'+p.name+'" loading="lazy" referrerpolicy="no-referrer" onerror="window.__imgFail(this,\''+fb+'\')"></div><div class="card-body"><div class="card-top"><span class="cat-badge">'+labelFor(p.cat)+'</span><span class="stock-badge"><i></i>In stock</span></div><h3>'+p.name+'</h3><p>'+p.desc+'</p><div class="card-tags">'+p.tags.map(t=>'<span class="tag">'+t+'</span>').join('')+'</div><div class="card-foot"><span class="price-hint">Price in ticket</span><a class="order-btn" data-discord href="#">Order ⚡</a></div></div></article>'}).join('');wireDiscord();attachCardTilt()}
-chips.addEventListener('click',e=>{const btn=e.target.closest('.chip');if(!btn)return;activeCat=btn.dataset.cat;renderChips();renderGrid()});
-let st=null;search.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(renderGrid,90)});
-const reveals=document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});reveals.forEach(el=>io.observe(el))}else reveals.forEach(el=>el.classList.add('in'));
-const heroInner=document.querySelector('.hero-inner'),hero=document.querySelector('.hero'),o1=document.querySelector('.o1'),o2=document.querySelector('.o2'),o3=document.querySelector('.o3'),progressBar=document.getElementById('progressBar'),mobileBar=document.getElementById('mobileBar');
-let ticking=false;
-function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{const y=window.scrollY||window.pageYOffset,vh=window.innerHeight,docH=Math.max(1,document.documentElement.scrollHeight-vh);progressBar.style.width=(Math.min(1,Math.max(0,y/docH))*100).toFixed(2)+'%';if(heroInner&&!REDUCED){const p=Math.min(1,y/(hero.offsetHeight||vh));heroInner.style.transform='perspective(1400px) rotateX('+(p*(window.innerWidth<700?8:14)).toFixed(2)+'deg) translateZ('+(-p*120).toFixed(1)+'px) translateY('+(p*24).toFixed(1)+'px)';heroInner.style.opacity=(1-p*.92).toFixed(3)}if(!REDUCED){if(o1)o1.style.transform='translate3d(0,'+(y*.18).toFixed(1)+'px,0)';if(o2)o2.style.transform='translate3d(0,'+(y*-.12).toFixed(1)+'px,0)';if(o3)o3.style.transform='translate3d(0,'+(y*.28).toFixed(1)+'px,0)'}if(mobileBar)mobileBar.classList.toggle('show',y>320);ticking=false})}
-window.addEventListener('scroll',onScroll,{passive:true});
-window.addEventListener('resize',onScroll,{passive:true});
-document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(!id||id==='#')return;const t=document.querySelector(id);if(!t)return;e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'',id)}));
-wireDiscord();renderChips();renderGrid();onScroll();
+  'use strict';
+
+  const DISCORD = 'https://discord.gg/fbbpq542xf';
+
+  /* ============================================================
+     1) SERVER PFP LOADER (Discord CDN -> local -> SVG)
+     ============================================================ */
+  const PFP_URL = 'https://cdn.discordapp.com/attachments/1583505408084152320/1585618892213059684/NorvaLogo.png?ex=6b2e522b&is=6b2d00ab&hm=07a7ff441481ef2f232d66a9e94c731a5210852ae8e3cf3cc15ce44ba12432c3&';
+  const LOGO_SOURCES = [PFP_URL, 'norva-logo.png'];
+
+  function probe(urls, onOk, onFail){
+    let i = 0;
+    (function next(){
+      if (i >= urls.length){ onFail && onFail(); return; }
+      const u = urls[i++], t = new Image();
+      t.referrerPolicy = 'no-referrer';
+      t.onload = () => onOk(u);
+      t.onerror = next;
+      t.src = u;
+    })();
+  }
+
+  probe(LOGO_SOURCES, (u) => {
+    document.querySelectorAll('.logo-img').forEach(img => { img.src = u; img.classList.remove('hide'); });
+    document.querySelectorAll('.logo-fb').forEach(svg => svg.classList.add('hide'));
+  }, () => {
+    document.querySelectorAll('.logo-img').forEach(img => img.classList.add('hide'));
+    document.querySelectorAll('.logo-fb').forEach(svg => svg.classList.remove('hide'));
+  });
+
+  /* ============================================================
+     2) PAYMENT ICONS: show image, strip background safely
+     ============================================================ */
+  const PAYMENTS = [
+    { name:'Litecoin', sub:'LTC', shape:'circle', fallback:'ltc',
+      url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSudqM1lszodiNuYMFi74K1A4p2fEyIsusE11Jv9yaLzg&s=10' },
+    { name:'Bitcoin', sub:'BTC', shape:'circle', fallback:'btc',
+      url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpUOE05qapeDNcKPD9HZDSsMfxdDihPw58yuejO0EieA&s=10' },
+    { name:'Ethereum', sub:'ETH', shape:'circle', fallback:'eth',
+      url:'https://cdn.simpleicons.org/ethereum/8C9EFF' },
+    { name:'Xbox Gift Card', sub:'Gift Card', shape:'card', fallback:'xbox',
+      url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi0F970IiV0DnbYnqn6V4Z7nae_4PiavC3NwPV-op4Ig&s=10' },
+    { name:'Netflix Gift Card', sub:'Gift Card', shape:'card', fallback:'netflix',
+      url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmhUE_8xkGUMWTT3C0C_rKOVW_WPNN0En4C-xMa0GBSg&s=10' },
+    { name:'Steam Gift Card', sub:'Gift Card', shape:'card', fallback:'steam',
+      url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6CN-Homp1tqvX7sD0oMOisvsGLNz_X1oLu72l070OtQ&s=10' },
+    { name:'PlayStation Gift Card', sub:'PSN', shape:'card', fallback:'psn',
+      url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWBLMVtJbN3GnGkwD5_XoxA_9th_LAUhZl53A00B3xVw&s=10' },
+    { name:'Apple Gift Card', sub:'iTunes', shape:'card', fallback:'apple',
+      url:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwOEVpbAQ8EmpeNVT1xfBCEwfCuBqREOqUEBReFj_aPw&s=10' }
+  ];
+
+  const PAY_FALLBACK = {
+    ltc: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#345d9d"/><text x="32" y="43" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#fff">Ł</text></svg>'),
+    btc: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#f7931a"/><text x="32" y="43" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#fff">₿</text></svg>'),
+    eth: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="#627eea"/><path d="M32 10l12 21-12 7-12-7z" fill="#fff"/><path d="M32 39l12-7-12 22-12-22z" fill="#fff" opacity=".7"/></svg>'),
+    xbox: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#107c10"/><path d="M19 18c9 6 17 14 26 28M45 18c-9 6-17 14-26 28" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>'),
+    netflix: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#141414"/><path d="M22 14h9l12 36h-9z" fill="#e50914"/><path d="M42 14h-8l-2 6 10 30h9z" fill="#b20710"/></svg>'),
+    steam: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#1b2838"/><circle cx="32" cy="32" r="18" fill="none" stroke="#66c0f4" stroke-width="4"/><circle cx="26" cy="36" r="5" fill="#66c0f4"/><path d="M30 33l12-8" stroke="#66c0f4" stroke-width="4" stroke-linecap="round"/></svg>'),
+    psn: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#00439c"/><path d="M20 22l8 20 8-20M38 22v20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>'),
+    apple: 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#2b8cff"/><path d="M38 20c2-3 4-4 7-4 0 3-1 5-2 7-2 2-4 3-6 3zM32 49c-4 0-8-5-8-12s4-12 9-12c2 0 4 1 5 2 1-1 3-2 5-2 5 0 8 4 8 10 0 6-3 10-6 10-2 0-3-1-5-1s-3 1-4 1z" fill="#fff"/></svg>')
+  };
+
+  /* safe background remover with fallback so icons always show */
+  function removeBg(imgEl, rawUrl){
+    const cleanProxy = 'https://wsrv.nl/?url=' + encodeURIComponent(rawUrl) + '&output=png&w=180&h=180&fit=inside';
+
+    const im = new Image();
+    im.crossOrigin = 'anonymous';
+
+    im.onload = function(){
+      try {
+        const w = im.naturalWidth || 128;
+        const h = im.naturalHeight || 128;
+        const c = document.createElement('canvas');
+        c.width = w; c.height = h;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(im, 0, 0, w, h);
+
+        const imgData = ctx.getImageData(0, 0, w, h);
+        const d = imgData.data;
+
+        // Check if corners are already transparent
+        let alphaCorners = 0;
+        [[0,0],[w-1,0],[0,h-1],[w-1,h-1]].forEach(([cx,cy]) => {
+          if (d[(cy * w + cx) * 4 + 3] < 25) alphaCorners++;
+        });
+        if (alphaCorners === 4){
+          imgEl.src = c.toDataURL('image/png');
+          imgEl.parentElement.classList.add('cleaned');
+          return;
+        }
+
+        // Average border color
+        let sr=0, sg=0, sb=0, n=0;
+        for (let x=0; x<w; x++){
+          [[x,0],[x,h-1]].forEach(([px,py]) => {
+            const i = (py*w+px)*4;
+            if (d[i+3] > 30){ sr+=d[i]; sg+=d[i+1]; sb+=d[i+2]; n++; }
+          });
+        }
+        for (let y=0; y<h; y++){
+          [[0,y],[w-1,y]].forEach(([px,py]) => {
+            const i = (py*w+px)*4;
+            if (d[i+3] > 30){ sr+=d[i]; sg+=d[i+1]; sb+=d[i+2]; n++; }
+          });
+        }
+        if (!n){ imgEl.parentElement.classList.add('contain'); return; }
+
+        const bg = [sr/n, sg/n, sb/n];
+        const tol = (bg[0]>195 && bg[1]>195 && bg[2]>195) ? 62 : 46;
+
+        function isBg(idx){
+          const dr = d[idx] - bg[0], dg = d[idx+1] - bg[1], db = d[idx+2] - bg[2];
+          return Math.sqrt(dr*dr + dg*dg + db*db) < tol;
+        }
+
+        // Flood fill from edges
+        const vis = new Uint8Array(w * h);
+        const q = [];
+        const push = (x,y) => {
+          const p = y*w + x;
+          if (vis[p]) return;
+          const i = p*4;
+          if (d[i+3] > 0 && isBg(i)){ vis[p]=1; q.push(p); }
+        };
+        for (let x=0; x<w; x++){ push(x,0); push(x,h-1); }
+        for (let y=0; y<h; y++){ push(0,y); push(w-1,y); }
+
+        let head = 0;
+        while (head < q.length){
+          const p = q[head++];
+          const x = p % w, y = (p - x) / w;
+          d[p*4+3] = 0;
+          if (x>0) push(x-1,y);
+          if (x<w-1) push(x+1,y);
+          if (y>0) push(x,y-1);
+          if (y<h-1) push(x,y+1);
+        }
+
+        // Count remaining opaque pixels; if too few, abort and keep original
+        let opaque = 0;
+        for (let i=3; i<d.length; i+=4) if (d[i] > 80) opaque++;
+        if (opaque < (w*h) * 0.08){
+          imgEl.classList.remove('hide');
+          imgEl.style.opacity = '1';
+          imgEl.parentElement.classList.add('contain');
+          return;
+        }
+
+        ctx.putImageData(imgData, 0, 0);
+        imgEl.src = c.toDataURL('image/png');
+        imgEl.parentElement.classList.add('cleaned');
+      } catch(e){
+        imgEl.parentElement.classList.add('contain');
+      }
+    };
+
+    im.onerror = function(){
+      imgEl.parentElement.classList.add('contain');
+    };
+
+    im.src = cleanProxy;
+  }
+
+  const payShowcase = document.getElementById('payShowcase');
+  payShowcase.innerHTML = PAYMENTS.map(p => {
+    const shapeCls = p.shape === 'circle' ? 'circle' : 'card';
+    const fb = PAY_FALLBACK[p.fallback] || '';
+    return '<div class="pay-tile">' +
+      '<div class="pay-visual ' + shapeCls + '">' +
+        '<img class="pay-img" src="' + p.url + '" alt="' + p.name + '" referrerpolicy="no-referrer" ' +
+          'data-raw="' + p.url + '" data-fb="' + fb + '" ' +
+          'onerror="this.onerror=null;this.src=this.dataset.fb;this.parentElement.classList.add(\'contain\')">' +
+      '</div>' +
+      '<div class="pay-name">' + p.name + '</div>' +
+      '<div class="pay-sub">' + p.sub + '</div>' +
+    '</div>';
+  }).join('');
+
+  payShowcase.querySelectorAll('.pay-img').forEach(img => {
+    removeBg(img, img.dataset.raw);
+  });
+
+  /* ============================================================
+     3) STOCK DATA — exact prices from txt
+     ============================================================ */
+  const svg = s => 'data:image/svg+xml;utf8,' + encodeURIComponent(s);
+  const FB = {
+    boost: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC7FF"/><stop offset=".5" stop-color="#FF73FA"/><stop offset="1" stop-color="#B817B0"/></linearGradient></defs><path d="M32 5C33.5 23 40 29.5 58 31 40 32.5 33.5 39 32 57 30.5 39 24 32.5 6 31 24 29.5 30.5 23 32 5Z" fill="url(#g)"/><path d="M49 8c.6 5 2 6.4 7 7-5 .6-6.4 2-7 7-.6-5-2-6.4-7-7 5-.6 6.4-2 7-7Z" fill="#FFA8FF"/></svg>'),
+    vbucks: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="#5B8CFF" stroke-width="5"/><path d="M20 18l12 28 12-28" fill="none" stroke="#5B8CFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
+    ghost: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 10C19 10 11 21 11 34v18l6-4 5 4 5-4 6 4 6-4 5 4 5-4 6 4V34C53 21 45 10 32 10zm-8 24a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm16 0a4 4 0 1 1 0-8 4 4 0 0 1 0 8z" fill="#FACC15"/></svg>'),
+    vanish: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M32 6L11 15v17c0 14 9 24 21 28 12-4 21-14 21-28V15L32 6z" fill="none" stroke="#22D3EE" stroke-width="4"/><circle cx="32" cy="29" r="6" fill="#22D3EE"/><path d="M22 46l20-22" stroke="#22D3EE" stroke-width="4" stroke-linecap="round"/></svg>'),
+    bot: svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="30" rx="8" fill="#0b2146" stroke="#2b9aff" stroke-width="4"/><circle cx="23" cy="33" r="4" fill="#33e1ff"/><circle cx="41" cy="33" r="4" fill="#33e1ff"/><path d="M25 42h14" stroke="#63beff" stroke-width="3" stroke-linecap="round"/><path d="M32 18V10" stroke="#2b9aff" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="8" r="3" fill="#33e1ff"/></svg>')
+  };
+  function initials(n){
+    const w = n.replace(/[^A-Za-z0-9 ]/g,'').trim().split(/\s+/);
+    const x = (w.length > 1 ? w[0][0] + w[1][0] : n.slice(0,2)).toUpperCase();
+    return svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><text x="32" y="42" text-anchor="middle" font-family="Arial" font-weight="700" font-size="24" fill="#63beff">' + x + '</text></svg>');
+  }
+
+  const CATS = [
+    { k:'all',      l:'All Stock' },
+    { k:'boosting', l:'Social Boosting' },
+    { k:'bots',     l:'Bot Development' },
+    { k:'giftcards',l:'Gift Cards' },
+    { k:'games',    l:'Games' },
+    { k:'vpn',      l:'VPNs' }
+  ];
+
+  const PRODUCTS = [
+    /* SOCIAL BOOSTING */
+    {
+      id:'dc-offline', cat:'boosting', name:'Discord Offline Members',
+      desc:'500 – 30,000 offline members added to your server.',
+      stock:'500–30k', pop:10,
+      icon:'https://cdn.simpleicons.org/discord/5865F2',
+      tiers:[
+        {l:'500',p:0.99},{l:'1K',p:1.99},{l:'2K',p:3.99},{l:'5K',p:9.99},
+        {l:'10K',p:19.99},{l:'15K',p:29.99},{l:'20K',p:39.99},{l:'25K',p:49.99},{l:'30K',p:59.99}
+      ]
+    },
+    {
+      id:'dc-online', cat:'boosting', name:'Discord Online Members',
+      desc:'500 – 30,000 online members added to your server.',
+      stock:'500–30k', pop:9,
+      icon:'https://cdn.simpleicons.org/discord/818CF8',
+      tiers:[
+        {l:'500',p:0.99},{l:'1K',p:1.99},{l:'2K',p:3.99},{l:'5K',p:9.99},
+        {l:'10K',p:19.99},{l:'15K',p:29.99},{l:'20K',p:39.99},{l:'25K',p:49.99},{l:'30K',p:59.99}
+      ]
+    },
+    {
+      id:'boosts', cat:'boosting', name:'Discord Server Boosts',
+      desc:'Minimum 4 boosts · maximum 50 boosts.',
+      stock:'4–50', pop:10,
+      icon:FB.boost, fb:FB.boost,
+      tiers:[
+        {l:'4',p:1.99},{l:'6',p:2.99},{l:'8',p:3.99},{l:'10',p:4.49},{l:'12',p:5.49},{l:'14',p:6.49},
+        {l:'16',p:7.49},{l:'20',p:8.99},{l:'25',p:10.49},{l:'30',p:11.99},{l:'35',p:13.49},
+        {l:'40',p:14.99},{l:'45',p:16.49},{l:'50',p:17.99}
+      ]
+    },
+    {
+      id:'twitch-followers', cat:'boosting', name:'Twitch Followers',
+      desc:'500 – 20,000 Twitch followers.',
+      stock:'500–20k', pop:8,
+      icon:'https://cdn.simpleicons.org/twitch/9146FF',
+      tiers:[
+        {l:'500',p:0.49},{l:'1K',p:0.99},{l:'2K',p:1.99},{l:'3K',p:2.99},{l:'4K',p:3.99},{l:'5K',p:4.99},
+        {l:'7.5K',p:7.49},{l:'10K',p:9.99},{l:'12.5K',p:12.49},{l:'15K',p:14.99},{l:'17.5K',p:17.49},{l:'20K',p:19.99}
+      ]
+    },
+    {
+      id:'yt-subs', cat:'boosting', name:'YouTube Subscribers',
+      desc:'1,000 – 10,000 YouTube subscribers.',
+      stock:'1k–10k', pop:7,
+      icon:'https://cdn.simpleicons.org/youtube/FF0000',
+      tiers:[
+        {l:'1K',p:0.99},{l:'2K',p:1.99},{l:'3K',p:2.99},{l:'4K',p:3.99},{l:'5K',p:4.99},
+        {l:'6K',p:5.99},{l:'7K',p:6.99},{l:'8K',p:7.99},{l:'9K',p:8.99},{l:'10K',p:9.99}
+      ]
+    },
+
+    /* BOT DEVELOPMENT */
+    {
+      id:'bot-cmds', cat:'bots', name:'Custom Bot — 15 to 3K Commands + Dashboard',
+      desc:'Full custom Discord bot with web dashboard. Open ticket for quote.',
+      stock:'Custom', pop:10,
+      icon:FB.bot, fb:FB.bot,
+      tiers:[{l:'Custom Quote',p:0}]
+    },
+    {
+      id:'bot-broadcast', cat:'bots', name:'Broadcast Bot',
+      desc:'DM / channel broadcast bot for announcements and promos.',
+      stock:'Stocked', pop:7,
+      icon:FB.bot, fb:FB.bot,
+      tiers:[{l:'Custom Quote',p:0}]
+    },
+    {
+      id:'bot-more', cat:'bots', name:'Other Bot Development',
+      desc:'Ticket, moderation, verification, economy bots & much more — ask in ticket.',
+      stock:'Custom', pop:6,
+      icon:FB.bot, fb:FB.bot,
+      tiers:[{l:'Custom Quote',p:0}]
+    },
+
+    /* GIFT CARDS */
+    {
+      id:'apple', cat:'giftcards', name:'Apple iTunes Gift Card',
+      desc:'US / EU iTunes & App Store credit.',
+      stock:'Stocked', pop:8,
+      icon:'https://cdn.simpleicons.org/apple/FFFFFF',
+      tiers:[
+        {l:'$10',p:6.99},{l:'$15',p:10.99},{l:'$20',p:13.99},{l:'$25',p:17.49},
+        {l:'$30',p:20.99},{l:'$35',p:24.49},{l:'$40',p:27.99},{l:'$45',p:31.49},{l:'$50',p:34.99}
+      ]
+    },
+    {
+      id:'vbucks', cat:'giftcards', name:'Fortnite V-Bucks',
+      desc:'800 – 5,000 V-Bucks gift card codes.',
+      stock:'Stocked', pop:9,
+      icon:'https://cdn.simpleicons.org/fortnite/5B8CFF', fb:FB.vbucks,
+      tiers:[
+        {l:'800',p:3.99},{l:'1,000',p:4.99},{l:'1,500',p:7.49},{l:'2,000',p:9.99},
+        {l:'2,500',p:12.49},{l:'3,000',p:14.99},{l:'3,500',p:17.49},{l:'4,000',p:19.99},
+        {l:'4,500',p:22.49},{l:'5,000',p:24.99}
+      ]
+    },
+    {
+      id:'robux', cat:'giftcards', name:'Robux',
+      desc:'500 – 5,000 Robux top-up / gift cards.',
+      stock:'Stocked', pop:10,
+      icon:'https://cdn.simpleicons.org/roblox/E2231A',
+      tiers:[
+        {l:'500',p:1.99},{l:'1,000',p:3.99},{l:'1,500',p:5.99},{l:'2,000',p:7.99},
+        {l:'2,500',p:9.99},{l:'3,000',p:11.99},{l:'3,500',p:13.99},{l:'4,000',p:15.99},
+        {l:'4,500',p:17.99},{l:'5,000',p:19.99}
+      ]
+    },
+    {
+      id:'psn', cat:'giftcards', name:'PlayStation Gift Card',
+      desc:'PSN wallet credit.',
+      stock:'Stocked', pop:6,
+      icon:'https://cdn.simpleicons.org/playstation/0070D1',
+      tiers:[
+        {l:'$10',p:4.99},{l:'$15',p:7.49},{l:'$20',p:9.99},{l:'$25',p:12.49},
+        {l:'$30',p:14.99},{l:'$35',p:17.49},{l:'$40',p:19.99},{l:'$45',p:22.49},{l:'$50',p:24.99}
+      ]
+    },
+    {
+      id:'steamcard', cat:'giftcards', name:'Steam Gift Card',
+      desc:'Steam wallet codes.',
+      stock:'Stocked', pop:8,
+      icon:'https://cdn.simpleicons.org/steam/66C0F4',
+      tiers:[
+        {l:'$5',p:3.00},{l:'$10',p:7.00},{l:'$15',p:10.50},{l:'$20',p:14.00},
+        {l:'$25',p:17.50},{l:'$30',p:21.00},{l:'$35',p:24.50},{l:'$40',p:28.00},
+        {l:'$45',p:31.50},{l:'$50',p:35.00}
+      ]
+    },
+
+    /* GAMES */
+    {
+      id:'steamgames', cat:'games', name:'Steam Games',
+      desc:'Steam games stocked — price confirmed in ticket.',
+      stock:'Stocked', pop:9,
+      icon:'https://cdn.simpleicons.org/steam/66C0F4',
+      tiers:[{l:'Ticket Price',p:0}]
+    },
+    {
+      id:'gtavi', cat:'games', name:'GTA VI',
+      desc:'Grand Theft Auto VI — stocked.',
+      stock:'Stocked', pop:10,
+      icon:'https://cdn.simpleicons.org/rockstargames/FCAF17',
+      tiers:[{l:'Standard',p:54.99}]
+    },
+
+    /* VPNs */
+    { id:'mullvad', cat:'vpn', name:'Mullvad VPN', desc:'Privacy-first VPN subscription.', stock:'Stocked', pop:6, icon:'https://cdn.simpleicons.org/mullvad/D2943A', tiers:[{l:'Subscription',p:3.99}] },
+    { id:'ipvanish', cat:'vpn', name:'IPVanish VPN', desc:'Fast, reliable VPN subscription.', stock:'Stocked', pop:5, icon:FB.vanish, fb:FB.vanish, tiers:[{l:'Subscription',p:3.99}] },
+    { id:'express', cat:'vpn', name:'ExpressVPN', desc:'Premium VPN activation.', stock:'Stocked', pop:8, icon:'https://cdn.simpleicons.org/expressvpn/DA3940', tiers:[{l:'Subscription',p:3.99}] },
+    { id:'cyberghost', cat:'vpn', name:'CyberGhost VPN', desc:'Multi-device VPN account.', stock:'Stocked', pop:5, icon:FB.ghost, fb:FB.ghost, tiers:[{l:'Subscription',p:3.99}] },
+    { id:'proton', cat:'vpn', name:'Proton VPN', desc:'Secure Proton VPN Plus.', stock:'Stocked', pop:6, icon:'https://cdn.simpleicons.org/protonvpn/8B5CF6', tiers:[{l:'Subscription',p:3.99}] },
+    { id:'nord', cat:'vpn', name:'NordVPN', desc:'NordVPN account, instant delivery.', stock:'Stocked', pop:9, icon:'https://cdn.simpleicons.org/nordvpn/4687FF', tiers:[{l:'Subscription',p:4.99}] },
+    { id:'surfshark', cat:'vpn', name:'Surfshark VPN', desc:'Unlimited-device VPN subscription.', stock:'Stocked', pop:6, icon:'https://cdn.simpleicons.org/surfshark/178A80', tiers:[{l:'Subscription',p:3.99}] }
+  ];
+
+  let activeCat = 'all', query = '', sortMode = 'pop';
+  const chosen = {};
+  const tray = new Map();
+
+  const $ = id => document.getElementById(id);
+  const catBar = $('catBar'), grid = $('grid'), searchEl = $('search'), sortEl = $('sort');
+  const trayBar = $('trayBar'), trayInfo = $('trayInfo'), traySum = $('traySum');
+  const modal = $('modal'), modalContent = $('modalContent'), toastEl = $('toast');
+  const stockSummary = $('stockSummary');
+
+  let toastT = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toastEl.classList.remove('show'), 2200);
+  }
+
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).catch(()=>{});
+      return;
+    }
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch(e){}
+    ta.remove();
+  }
+
+  function countCat(k){
+    return k === 'all' ? PRODUCTS.length : PRODUCTS.filter(p => p.cat === k).length;
+  }
+
+  function renderCats(){
+    catBar.innerHTML = CATS.map(c => {
+      const on = c.k === activeCat ? ' active' : '';
+      return '<button type="button" role="tab" aria-selected="' + (c.k === activeCat) + '" class="cat-btn' + on + '" data-cat="' + c.k + '">' +
+        c.l + ' <span class="n">' + countCat(c.k) + '</span></button>';
+    }).join('');
+  }
+
+  function renderGrid(){
+    let list = PRODUCTS.filter(p => {
+      const okC = activeCat === 'all' || p.cat === activeCat;
+      const hay = (p.name + ' ' + p.desc + ' ' + p.cat).toLowerCase();
+      return okC && (!query || hay.includes(query));
+    });
+
+    if (sortMode === 'low') list.sort((a,b) => a.tiers[0].p - b.tiers[0].p);
+    else if (sortMode === 'high') list.sort((a,b) => b.tiers[b.tiers.length-1].p - a.tiers[a.tiers.length-1].p);
+    else list.sort((a,b) => (b.pop||0) - (a.pop||0));
+
+    stockSummary.textContent = list.length + ' item' + (list.length === 1 ? '' : 's') + ' shown';
+
+    if (!list.length){
+      grid.innerHTML = '<div class="empty">No stock matches that search. <a href="' + DISCORD + '" target="_blank" rel="noopener">Open a ticket</a> and ask.</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(p => {
+      const ti = chosen[p.id] !== undefined && p.tiers[chosen[p.id]] ? chosen[p.id] : 0;
+      const t = p.tiers[ti];
+      const fb = p.fb || initials(p.name);
+      const catLabel = (CATS.find(c => c.k === p.cat) || {}).l || p.cat;
+      const priceTxt = t.p === 0 ? 'Ticket Price' : '$' + t.p.toFixed(2);
+      const btnLabel = t.p === 0 ? 'Open Ticket' : 'Add to Order';
+
+      return '<article class="card" data-id="' + p.id + '">' +
+        '<div class="card-top">' +
+          '<div class="p-icon"><img src="' + p.icon + '" data-fb="' + fb + '" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src=this.dataset.fb"></div>' +
+          '<div class="p-title-wrap">' +
+            '<div class="p-eyebrow">' + catLabel + '</div>' +
+            '<h3 class="p-title">' + p.name + '</h3>' +
+          '</div>' +
+          '<span class="p-stock"><i></i>' + (p.stock || 'Stocked') + '</span>' +
+        '</div>' +
+        '<p class="p-desc">' + p.desc + '</p>' +
+        '<div class="tiers-wrap">' +
+          p.tiers.map((x, i) =>
+            '<button type="button" class="tier' + (i === ti ? ' sel' : '') + '" data-tier="' + i + '">' +
+              x.l + (x.p > 0 ? ' <b>$' + x.p.toFixed(2) + '</b>' : ' <b>Ticket</b>') +
+            '</button>'
+          ).join('') +
+        '</div>' +
+        '<div class="card-foot">' +
+          '<div class="price-box">' +
+            '<span class="lbl">' + t.l + '</span>' +
+            '<span class="val">' + priceTxt + '</span>' +
+          '</div>' +
+          '<button type="button" class="add-btn" data-add="' + p.id + '">' + btnLabel + '</button>' +
+        '</div>' +
+      '</article>';
+    }).join('');
+  }
+
+  grid.addEventListener('click', e => {
+    const tierBtn = e.target.closest('.tier');
+    if (tierBtn){
+      const card = tierBtn.closest('.card');
+      const id = card.dataset.id;
+      const idx = +tierBtn.dataset.tier;
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p || !p.tiers[idx]) return;
+      chosen[id] = idx;
+      card.querySelectorAll('.tier').forEach(b => b.classList.toggle('sel', b === tierBtn));
+      const t = p.tiers[idx];
+      card.querySelector('.price-box .lbl').textContent = t.l;
+      card.querySelector('.price-box .val').textContent = t.p === 0 ? 'Ticket Price' : '$' + t.p.toFixed(2);
+      card.querySelector('.add-btn').textContent = t.p === 0 ? 'Open Ticket' : 'Add to Order';
+      return;
+    }
+    const addBtn = e.target.closest('[data-add]');
+    if (addBtn) addToTray(addBtn.dataset.add);
+  });
+
+  function addToTray(id){
+    const p = PRODUCTS.find(x => x.id === id);
+    if (!p) return;
+    const ti = chosen[id] !== undefined && p.tiers[chosen[id]] ? chosen[id] : 0;
+    const t = p.tiers[ti];
+
+    if (t.p === 0){
+      toast(p.name + ' — opening ticket…');
+      copyText('NORVA STORE — QUOTE REQUEST\nItem: ' + p.name + '\nPlease confirm price and details.');
+      window.open(DISCORD, '_blank', 'noopener');
+      return;
+    }
+
+    const key = id + '__' + ti;
+    if (tray.has(key)) tray.get(key).qty += 1;
+    else tray.set(key, { id, ti, qty: 1 });
+    renderTray();
+    toast('Added ' + p.name + ' (' + t.l + ') — $' + t.p.toFixed(2));
+  }
+
+  function trayTotals(){
+    let count = 0, total = 0;
+    tray.forEach(v => {
+      const p = PRODUCTS.find(x => x.id === v.id);
+      if (!p) return;
+      const t = p.tiers[v.ti];
+      count += v.qty;
+      total += v.qty * t.p;
+    });
+    return { count, total };
+  }
+
+  function renderTray(){
+    const { count, total } = trayTotals();
+    trayInfo.textContent = count === 1 ? '1 item' : count + ' items';
+    traySum.textContent = '$' + total.toFixed(2);
+    trayBar.classList.toggle('show', count > 0);
+  }
+
+  function openModal(html){
+    modalContent.innerHTML = html;
+    modal.classList.add('open');
+  }
+  function closeModal(){
+    modal.classList.remove('open');
+    modalContent.innerHTML = '';
+  }
+  $('modalX').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  function openTrayModal(){
+    const { count, total } = trayTotals();
+    if (!count){
+      openModal(
+        '<div class="sheet-head"><h3>Order Tray</h3></div>' +
+        '<div class="sheet-body"><p class="note">Tray is empty. Pick a pack and hit <b>Add to Order</b>.</p></div>'
+      );
+      return;
+    }
+
+    let lines = '';
+    tray.forEach((v, key) => {
+      const p = PRODUCTS.find(x => x.id === v.id);
+      const t = p.tiers[v.ti];
+      lines += '<div class="tray-line" data-key="' + key + '">' +
+        '<div><b>' + p.name + '</b><small>' + t.l + ' · $' + t.p.toFixed(2) + ' each</small></div>' +
+        '<div style="text-align:right">' +
+          '<span class="pr">$' + (t.p * v.qty).toFixed(2) + '</span>' +
+          '<div class="qty-row" style="justify-content:flex-end;margin-top:5px">' +
+            '<button type="button" data-q="-1">−</button>' +
+            '<span>' + v.qty + '</span>' +
+            '<button type="button" data-q="1">+</button>' +
+            '<button type="button" class="rm" data-rm="1">remove</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    });
+
+    openModal(
+      '<div class="sheet-head"><h3>Your Order</h3><small>' + count + ' item' + (count > 1 ? 's' : '') + '</small></div>' +
+      '<div class="sheet-body" id="trayLines">' + lines + '</div>' +
+      '<div class="total-row"><span>Total</span><b>$' + total.toFixed(2) + '</b></div>' +
+      '<label class="field" style="margin-top:4px">Discord username / ID' +
+        '<input id="dcUser" placeholder="e.g. username or 1234567890" autocomplete="off"></label>' +
+      '<label class="field">Payment method' +
+        '<select id="payMethod">' +
+          '<option>Litecoin (LTC)</option><option>Bitcoin (BTC)</option><option>Ethereum (ETH)</option>' +
+          '<option>Gift Card (Xbox/Netflix/Nintendo/Steam/PSN/Apple)</option>' +
+        '</select></label>' +
+      '<button class="btn-main" id="makeOrder" type="button">Generate Ticket Message</button>' +
+      '<p class="note">Copies your order summary and opens the Norva Store Discord ticket.</p>'
+    );
+
+    $('trayLines').addEventListener('click', e => {
+      const line = e.target.closest('.tray-line');
+      if (!line) return;
+      const key = line.dataset.key;
+      const v = tray.get(key);
+      if (!v) return;
+      if (e.target.closest('[data-rm]')){
+        tray.delete(key); renderTray(); openTrayModal(); return;
+      }
+      const q = e.target.closest('[data-q]');
+      if (q){
+        v.qty += +q.dataset.q;
+        if (v.qty <= 0) tray.delete(key);
+        renderTray(); openTrayModal();
+      }
+    });
+
+    $('makeOrder').addEventListener('click', () => {
+      const uEl = $('dcUser');
+      const user = uEl.value.trim();
+      if (!user){ uEl.classList.add('bad'); uEl.focus(); return; }
+
+      const pay = $('payMethod').value;
+      const { total } = trayTotals();
+      const orderId = 'NVR-' + Math.floor(10000 + Math.random() * 89999);
+      const itemLines = [];
+      tray.forEach(v => {
+        const p = PRODUCTS.find(x => x.id === v.id);
+        const t = p.tiers[v.ti];
+        itemLines.push('• ' + v.qty + 'x ' + p.name + ' (' + t.l + ') — $' + (t.p * v.qty).toFixed(2));
+      });
+
+      const text =
+        'NORVA STORE ORDER\n' +
+        'Order ID: ' + orderId + '\n' +
+        'Discord: ' + user + '\n' +
+        'Payment: ' + pay + '\n' +
+        '──────────────────\n' +
+        itemLines.join('\n') + '\n' +
+        '──────────────────\n' +
+        'Total: $' + total.toFixed(2);
+
+      copyText(text);
+
+      openModal(
+        '<div class="sheet-head"><h3>Order Ready</h3><small>Order ID: ' + orderId + '</small></div>' +
+        '<div class="summary-box" id="summaryText"></div>' +
+        '<button class="btn-main" id="copyAgain" type="button">Copy Order Text</button>' +
+        '<button class="btn-alt" id="goDc" type="button">Open Discord Ticket →</button>' +
+        '<p class="note">Paste the order text in the ticket. Staff sends payment info &amp; delivers.</p>'
+      );
+      $('summaryText').textContent = text;
+
+      $('copyAgain').addEventListener('click', () => {
+        copyText(text);
+        $('copyAgain').textContent = 'Copied';
+        setTimeout(() => { if ($('copyAgain')) $('copyAgain').textContent = 'Copy Order Text'; }, 1500);
+      });
+      $('goDc').addEventListener('click', () => {
+        copyText(text);
+        window.open(DISCORD, '_blank', 'noopener');
+      });
+    });
+  }
+
+  $('trayOpen').addEventListener('click', openTrayModal);
+
+  catBar.addEventListener('click', e => {
+    const b = e.target.closest('.cat-btn');
+    if (!b) return;
+    activeCat = b.dataset.cat;
+    renderCats();
+    renderGrid();
+  });
+
+  searchEl.addEventListener('input', () => {
+    query = searchEl.value.trim().toLowerCase();
+    renderGrid();
+  });
+
+  sortEl.addEventListener('change', () => {
+    sortMode = sortEl.value;
+    renderGrid();
+  });
+
+  $('year').textContent = new Date().getFullYear();
+  renderCats();
+  renderGrid();
+  renderTray();
 })();
 </script>
 </body>
