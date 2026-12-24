@@ -49,7 +49,7 @@ header{
   background:#060B16;border:1.5px solid var(--blue);display:grid;place-items:center;
   box-shadow:0 0 18px rgba(43,140,255,.48);
 }
-.bico img,.bico svg{width:100%;height:100%;object-fit:cover}
+.bico img{width:100%;height:100%;object-fit:cover}
 .bname{
   font:900 1.35rem Outfit,sans-serif;letter-spacing:.01em;white-space:nowrap;
   background:linear-gradient(180deg,#FFFFFF 15%,#BFE0FF 55%,#3896FF 100%);
@@ -67,56 +67,48 @@ header{
 }
 .blue-btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
 
-.hero{position:relative;overflow:hidden;padding:clamp(34px,6vw,68px) 0 60px}
-.hero::before{
-  content:"";position:absolute;inset:-20% -10% auto -10%;height:680px;pointer-events:none;
+/* 3D SCROLL DECK STARTING PAGE */
+#deck{height:420vh;position:relative}
+#dp{
+  position:sticky;top:68px;height:calc(100vh - 68px);height:calc(100svh - 68px);
+  overflow:hidden;perspective:1100px;
+  background:radial-gradient(70% 45% at 50% 42%,#123a86 0,#040812 100%);
+}
+#dh{position:absolute;top:4%;left:0;right:0;text-align:center;padding:0 24px;z-index:3}
+#dh .dlogo{
+  width:84px;height:84px;border-radius:50%;overflow:hidden;margin:0 auto 12px;
+  border:2px solid var(--blue);background:#060B16;
+  box-shadow:0 0 30px rgba(43,140,255,.65),inset 0 0 14px rgba(43,140,255,.3);
+  display:grid;place-items:center;
+}
+#dh .dlogo img{width:100%;height:100%;object-fit:cover}
+#dh h1{font:700 clamp(1.85rem,7.6vw,3.8rem)/1.08 Outfit,sans-serif;letter-spacing:-.02em;margin:0 0 8px;color:#fff}
+#dh p{margin:0;color:#a9bfe6;font-size:.92rem}
+#rig{position:absolute;left:50%;top:57%;transform-style:preserve-3d;--w:min(68vw,340px,48vh)}
+.gc{
+  position:absolute;width:var(--w);height:calc(var(--w)*.63);
+  left:calc(var(--w)/-2);top:calc(var(--w)*-.315);
+  border-radius:18px;padding:20px;box-sizing:border-box;
+  display:flex;flex-direction:column;justify-content:space-between;color:#fff;
+  border:1px solid #ffffff38;
+  box-shadow:0 30px 60px #0009,inset 0 1px 0 #ffffff55;
   background:
-    radial-gradient(45% 45% at 50% 25%,rgba(43,140,255,.28),transparent 70%),
-    radial-gradient(30% 40% at 82% 12%,rgba(62,230,255,.12),transparent 70%);
+    linear-gradient(115deg,#ffffff00 35%,#ffffff24 50%,#ffffff00 65%) var(--s,0%) 0/250% 100%,
+    linear-gradient(145deg,var(--c),#070d20 75%);
+  will-change:transform;
 }
-.hgrid{position:relative;z-index:1;display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
-@media(min-width:920px){.hgrid{grid-template-columns:1.05fr .95fr;gap:36px}}
-.live{
-  display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;
-  background:rgba(43,140,255,.12);border:1px solid var(--line2);color:var(--blue2);
-  font-size:.75rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:20px;
-}
-.live i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);display:block;animation:pu 1.8s infinite}
-@keyframes pu{50%{opacity:.35}}
-.hero h1{font:900 clamp(2.6rem,7.6vw,4.7rem)/.94 Outfit,sans-serif;letter-spacing:-.03em;margin:0 0 18px}
-.hero h1 span{
-  background:linear-gradient(180deg,#FFFFFF 10%,#C4E4FF 52%,#3896FF 100%);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 22px rgba(43,140,255,.32));
-}
-.hero p{color:#A3B8DA;font-size:clamp(.98rem,1.5vw,1.1rem);max-width:46ch;margin:0 0 26px}
-.hacts{display:flex;flex-wrap:wrap;gap:11px;margin-bottom:20px}
-.dark-btn{
-  display:inline-flex;align-items:center;gap:8px;background:rgba(10,20,42,.82);color:var(--text);
-  border:1px solid var(--line2);font:800 .92rem Inter,sans-serif;padding:12px 20px;border-radius:11px;cursor:pointer;
-}
-.dark-btn:hover{border-color:var(--cyan);color:#fff}
-.scue{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.hemb{position:relative;display:flex;justify-content:center;align-items:center;min-height:260px}
-.hemb-glow{
-  position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(circle,rgba(43,140,255,.48),transparent 68%);
-  filter:blur(24px);animation:gp 4s infinite;
-}
-@keyframes gp{50%{transform:scale(1.07);opacity:1}}
-.hemb img,.hemb svg{
-  position:relative;z-index:1;width:min(100%,390px);aspect-ratio:1;object-fit:contain;
-  border-radius:50%;filter:drop-shadow(0 22px 46px rgba(0,0,0,.8)) drop-shadow(0 0 22px rgba(43,140,255,.35));
-  animation:flt 5.5s ease-in-out infinite;
-}
-@keyframes flt{50%{transform:translateY(-10px)}}
-@media(max-width:899px){.hemb{min-height:210px;order:2}.hemb img,.hemb svg{width:min(64vw,250px)}}
-  .sec{padding:38px 0}
+.gc b{font:700 calc(var(--w)*.095) Outfit,sans-serif}
+.gc span{font-size:calc(var(--w)*.042);color:#d5e2fa}
+.gc i{font-style:normal;font-weight:800;letter-spacing:.2em;font-size:calc(var(--w)*.038)}
+
+/* SECTIONS */
+.sec{padding:38px 0}
 .shead{margin-bottom:18px}
 .kick{color:var(--blue2);font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
 .shead h2{font:900 clamp(1.7rem,4vw,2.5rem) Outfit,sans-serif;letter-spacing:-.02em;margin:4px 0 0}
 .shead p{margin:4px 0 0;color:var(--muted);font-size:.9rem}
 
+/* PAYMENTS */
 .pay-box{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 16px;display:flex;flex-direction:column;gap:20px;box-shadow:0 18px 44px rgba(0,0,0,.35)}
 .ptitle{display:flex;align-items:center;gap:8px;font:800 12px Outfit,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--blue2);margin-bottom:12px}
 .ptitle em{font-style:normal;font-size:10px;padding:2px 7px;border-radius:99px;background:rgba(43,140,255,.14);border:1px solid var(--line2);color:var(--blue2)}
@@ -129,6 +121,7 @@ header{
 .pn{font-size:11.5px;font-weight:700;color:#F2F7FF}
 .ps{font-size:10px;color:var(--muted)}
 
+/* CONTROLS + STOCK */
 .controls{display:flex;flex-direction:column;gap:12px;margin-bottom:18px}
 .sbox{position:relative}
 .sbox input{width:100%;height:46px;padding:0 14px 0 42px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:.92rem;outline:none}
@@ -164,6 +157,7 @@ header{
 .price{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:var(--cyan)}
 .order-btn{background:linear-gradient(180deg,#56BEFF,#1875DB);color:#030812;border:0;border-radius:9px;font-weight:800;font-size:.8rem;padding:8px 14px;cursor:pointer;white-space:nowrap;box-shadow:0 4px 14px rgba(43,140,255,.3)}
 
+/* VOUCHES */
 .vwrap{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.35)}
 .vbar{display:flex;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);background:#080F20;font:800 14px Outfit,sans-serif}
 .vbar span{font:500 11.5px Inter,sans-serif;color:var(--muted)}
@@ -182,6 +176,7 @@ header{
 .vrx{display:flex;gap:5px;flex-wrap:wrap}
 .vr{font-size:11px;font-weight:700;padding:2px 8px;border-radius:7px;background:rgba(43,140,255,.12);border:1px solid rgba(108,196,255,.35);color:#CFE6FF}
 
+/* FAQ + FOOTER */
 details{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:8px}
 summary{cursor:pointer;font:700 13px Outfit,sans-serif;list-style:none;display:flex;justify-content:space-between}
 summary::after{content:"+";color:var(--cyan)}
@@ -191,12 +186,14 @@ footer{border-top:1px solid var(--line);padding:18px 0 86px;font-size:11.5px;col
 .foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
 .foot a{color:var(--blue2)}
 
+/* MOBILE BAR */
 .mbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:flex;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(4,8,18,.95);border-top:1px solid var(--line2);backdrop-filter:blur(12px)}
 @media(min-width:880px){.mbar{display:none}}
 .mbar a{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;border-radius:12px;font-weight:800;font-size:.92rem}
 .mbar .dc{background:var(--dc);color:#fff}
 .mbar .tk{background:linear-gradient(180deg,#56BEFF,#1875DB);color:#030812}
 
+/* MODAL + TOAST */
 .modal{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;padding:12px}
 .modal.on{display:flex}
 .sheet{width:min(440px,100%);max-height:88vh;overflow:auto;background:#0B1428;border:1px solid var(--line2);border-radius:16px;padding:18px;position:relative;box-shadow:0 24px 70px rgba(0,0,0,.8)}
@@ -218,8 +215,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 86px;font-size:11.5px;col
   <div class="wrap hin">
     <a class="brand" href="#top">
       <span class="bico">
-        <img class="pfp hide" alt="Norva Logo">
-        <svg class="pfp hide" viewBox="0 0 120 120"><circle cx="60" cy="60" r="58" fill="#0B1C38" stroke="#2B9AFF" stroke-width="4"/><text x="60" y="72" text-anchor="middle" font-family="Outfit,Arial" font-weight="900" font-size="40" fill="#fff">N</text></svg>
+        <img class="pfp" alt="Norva Logo" referrerpolicy="no-referrer"
+          src="https://cdn.discordapp.com/attachments/1585650345860661439/1585717311032131694/image.png?ex=6b2eadd4&is=6b2d5c54&hm=d87b9b2f8aa4ba7fded0625dea7496e13e5d657a219a8b33b04c484e53527f17&"
+          data-alt1="https://cdn.discordapp.com/attachments/1583505408084152320/1585618892213059684/NorvaLogo.png?ex=6b2e522b&is=6b2d00ab&hm=07a7ff441481ef2f232d66a9e94c731a5210852ae8e3cf3cc15ce44ba12432c3&"
+          data-fb="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0' stop-color='%231b4a8f'/%3E%3Cstop offset='1' stop-color='%23060d1c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='58' fill='url(%23g)' stroke='%232B9AFF' stroke-width='4'/%3E%3Cpath d='M40 40l8-7 12 6 12-6 8 7-4 8h-32z' fill='%23CFE6FF'/%3E%3Ctext x='60' y='78' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%23fff'%3ENORVA%3C/text%3E%3Ctext x='60' y='94' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='%2363BEFF'%3ESTORE%3C/text%3E%3C/svg%3E"
+          onerror="if(!this.dataset.tried1){this.dataset.tried1=1;this.src=this.dataset.alt1;}else{this.onerror=null;this.src=this.dataset.fb;}">
       </span>
       <span class="bname">NORVA STORE</span>
     </a>
@@ -233,32 +233,65 @@ footer{border-top:1px solid var(--line);padding:18px 0 86px;font-size:11.5px;col
   </div>
 </header>
 
-<section class="hero" id="top">
-  <div class="wrap hgrid">
-    <div>
-      <div class="live"><i></i> Restocked &amp; live</div>
-      <h1>Premium stock.<br><span>Instant tickets.</span></h1>
-      <p>Discord boosting, gift cards, games and VPNs — all stocked and delivered through one fast ticket in Norva Store.</p>
-      <div class="hacts">
-        <a class="blue-btn" style="padding:13px 22px;font-size:1rem" href="https://discord.gg/fbbpq542xf" target="_blank" rel="noopener">⚡ Open a ticket</a>
-        <a class="dark-btn" href="#stock">Browse stock</a>
+<section id="deck">
+  <div id="dp">
+    <div id="dh">
+      <div class="dlogo">
+        <img class="pfp" alt="Norva Store Logo" referrerpolicy="no-referrer"
+          src="https://cdn.discordapp.com/attachments/1585650345860661439/1585717311032131694/image.png?ex=6b2eadd4&is=6b2d5c54&hm=d87b9b2f8aa4ba7fded0625dea7496e13e5d657a219a8b33b04c484e53527f17&"
+          data-alt1="https://cdn.discordapp.com/attachments/1583505408084152320/1585618892213059684/NorvaLogo.png?ex=6b2e522b&is=6b2d00ab&hm=07a7ff441481ef2f232d66a9e94c731a5210852ae8e3cf3cc15ce44ba12432c3&"
+          data-fb="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='60%25'%3E%3Cstop offset='0' stop-color='%231b4a8f'/%3E%3Cstop offset='1' stop-color='%23060d1c'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='60' cy='60' r='58' fill='url(%23g)' stroke='%232B9AFF' stroke-width='4'/%3E%3Cpath d='M40 40l8-7 12 6 12-6 8 7-4 8h-32z' fill='%23CFE6FF'/%3E%3Ctext x='60' y='78' text-anchor='middle' font-family='Arial' font-weight='900' font-size='28' fill='%23fff'%3ENORVA%3C/text%3E%3Ctext x='60' y='94' text-anchor='middle' font-family='Arial' font-weight='700' font-size='13' fill='%2363BEFF'%3ESTORE%3C/text%3E%3C/svg%3E"
+          onerror="if(!this.dataset.tried1){this.dataset.tried1=1;this.src=this.dataset.alt1;}else{this.onerror=null;this.src=this.dataset.fb;}">
       </div>
-      <a class="scue" href="#stock">Scroll to explore <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></a>
+      <h1>Premium stock.<br>Instant tickets.</h1>
+      <p>Scroll to see what’s inside</p>
     </div>
-    <div class="hemb">
-      <div class="hemb-glow"></div>
-      <img class="pfp hide" alt="Norva Store Blue Crown Logo">
-      <svg class="pfp hide" viewBox="0 0 420 420">
-        <circle cx="210" cy="200" r="176" fill="#060D1C" stroke="#2B9AFF" stroke-width="6"/>
-        <text x="210" y="215" text-anchor="middle" font-family="Outfit,Arial" font-weight="900" font-size="68" fill="#CFE6FF">NORVA</text>
-        <text x="210" y="262" text-anchor="middle" font-family="Outfit,Arial" font-weight="700" font-size="32" fill="#3896FF">STORE</text>
-      </svg>
-    </div>
+    <div id="rig"></div>
   </div>
 </section>
+
+<script>
+(()=>{
+const D=[
+  ['Server boosts','Level up your Discord','#6a4cff'],
+  ['Gift cards','Xbox, Steam, PSN, Apple and more','#c22f86'],
+  ['Games','Stocked and ready to order','#d06a16'],
+  ['VPNs','Delivered 1–10 min after payment','#0f9c78']
+];
+const deck=document.getElementById('deck'),rig=document.getElementById('rig'),h=document.querySelector('#dh h1'),p=document.querySelector('#dh p');
+const E=D.map(d=>{const e=document.createElement('div');e.className='gc';e.style.setProperty('--c',d[2]);e.innerHTML='<i>NORVA</i><div><b>'+d[0]+'</b><br><span>'+d[1]+'</span></div>';rig.appendChild(e);return e});
+let cur=0,last=-1;const clamp=v=>Math.min(1,Math.max(0,v)),mix=(a,b,t)=>a+(b-a)*t;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const frame=ms=>{
+  requestAnimationFrame(frame);
+  const r=deck.getBoundingClientRect();if(r.bottom<0)return;
+  cur+=(clamp((68-r.top)/(r.height-innerHeight+68))*4-cur)*.1;
+  const open=clamp(cur),i=Math.min(3,Math.max(0,Math.round(cur)-1)),on=cur>.5?i:-1,t=still?0:ms/1000;
+  if(on!==last){
+    last=on;
+    h.innerHTML=on<0?'Premium stock.<br>Instant tickets.':D[on][0];
+    p.textContent=on<0?'Scroll to see what’s inside':D[on][1];
+  }
+  E.forEach((e,k)=>{
+    const d=k-(cur-1),n=Math.min(Math.abs(d),2);
+    const sx=(k-1.5)*14,sy=(k-1.5)*34+Math.sin(t+k)*4,sz=k*30;
+    const fx=d*innerWidth*(innerWidth<700?.55:.28),fy=n*24,fz=130-n*260;
+    e.style.transform=`translate3d(${mix(sx,fx,open)}px,${mix(sy,fy,open)}px,${mix(sz,fz,open)}px) rotateX(${mix(48,4,open)}deg) rotateY(${mix(0,-d*38+Math.sin(t*.7)*7,open)}deg) rotateZ(${mix(-28,0,open)}deg)`;
+    e.style.setProperty('--s',(cur*90+k*25)%100+'%');
+    e.style.opacity=mix(1,1-n*.35,open);
+  });
+};
+requestAnimationFrame(frame);
+})();
+</script>
+
 <section class="sec" id="payments">
   <div class="wrap">
-    <div class="shead"><span class="kick">Accepted Payments</span><h2>Payment Methods</h2><p>Cryptocurrency &amp; Gift Cards — clean transparent logos with names underneath.</p></div>
+    <div class="shead">
+      <span class="kick">Accepted Payments</span>
+      <h2>Payment Methods</h2>
+      <p>Cryptocurrency &amp; Gift Cards — clean transparent logos with names underneath.</p>
+    </div>
     <div class="pay-box">
       <div><div class="ptitle">Cryptocurrency <em>8 Coins</em></div><div class="pgrid" id="cGrid"></div></div>
       <div><div class="ptitle">Gift Cards <em>All Cards</em></div><div class="pgrid" id="gGrid"></div></div>
@@ -268,7 +301,11 @@ footer{border-top:1px solid var(--line);padding:18px 0 86px;font-size:11.5px;col
 
 <section class="sec" id="stock" style="padding-top:10px">
   <div class="wrap">
-    <div class="shead"><span class="kick">Live Inventory</span><h2>Current Stock</h2><p>Every item below is stocked right now. Pick a pack and order in ticket.</p></div>
+    <div class="shead">
+      <span class="kick">Live Inventory</span>
+      <h2>Current Stock</h2>
+      <p>Every item below is stocked right now. Pick a pack and order in ticket.</p>
+    </div>
     <div class="controls">
       <label class="sbox">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -315,41 +352,29 @@ footer{border-top:1px solid var(--line);padding:18px 0 86px;font-size:11.5px;col
 <script>
 (function(){
 const DC='https://discord.gg/fbbpq542xf';
-const PFP='https://cdn.discordapp.com/attachments/1583505408084152320/1585618892213059684/NorvaLogo.png?ex=6b2e522b&is=6b2d00ab&hm=07a7ff441481ef2f232d66a9e94c731a5210852ae8e3cf3cc15ce44ba12432c3&';
 const svg=s=>'data:image/svg+xml;utf8,'+encodeURIComponent(s);
 
-(function(){
-  const imgs=document.querySelectorAll('.pfp'),u=[PFP,'norva-logo.png'];let i=0;
-  (function n(){
-    if(i>=u.length)return;
-    const t=new Image();t.referrerPolicy='no-referrer';
-    t.onload=()=>imgs.forEach(x=>x.src=u[i]);
-    t.onerror=()=>{i++;n()};
-    t.src=u[i];
-  })();
-})();
-
 const CRYPTO=[
- {n:'Bitcoin',s:'BTC',u:'https://cdn.simpleicons.org/bitcoin/F7931A'},
- {n:'Litecoin',s:'LTC',u:'https://cdn.simpleicons.org/litecoin/345D9D'},
- {n:'Ethereum',s:'ETH',u:'https://cdn.simpleicons.org/ethereum/8C9EFF'},
- {n:'Solana',s:'SOL',u:'https://cdn.simpleicons.org/solana/9945FF'},
- {n:'Tron',s:'TRX',u:'https://cdn.simpleicons.org/tron/FF060A'},
- {n:'BNB',s:'BSC',u:'https://cdn.simpleicons.org/binance/F3BA2F'},
- {n:'XRP',s:'Ripple',u:'https://cdn.simpleicons.org/ripple/FFFFFF'},
- {n:'Dogecoin',s:'DOGE',u:'https://cdn.simpleicons.org/dogecoin/C2A633'}
+ {n:'Bitcoin',s:'BTC',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpUOE05qapeDNcKPD9HZDSsMfxdDihPw58yuejO0EieA&s=10',fb:'https://cdn.simpleicons.org/bitcoin/F7931A'},
+ {n:'Litecoin',s:'LTC',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSudqM1lszodiNuYMFi74K1A4p2fEyIsusE11Jv9yaLzg&s=10',fb:'https://cdn.simpleicons.org/litecoin/345D9D'},
+ {n:'Ethereum',s:'ETH',u:'https://cdn.simpleicons.org/ethereum/8C9EFF',fb:'https://cdn.simpleicons.org/ethereum/8C9EFF'},
+ {n:'Solana',s:'SOL',u:'https://cdn.simpleicons.org/solana/9945FF',fb:'https://cdn.simpleicons.org/solana/9945FF'},
+ {n:'Tron',s:'TRX',u:'https://cdn.simpleicons.org/tron/FF060A',fb:'https://cdn.simpleicons.org/tron/FF060A'},
+ {n:'BNB',s:'BSC',u:'https://cdn.simpleicons.org/binance/F3BA2F',fb:'https://cdn.simpleicons.org/binance/F3BA2F'},
+ {n:'XRP',s:'Ripple',u:'https://cdn.simpleicons.org/ripple/FFFFFF',fb:'https://cdn.simpleicons.org/ripple/FFFFFF'},
+ {n:'Dogecoin',s:'DOGE',u:'https://cdn.simpleicons.org/dogecoin/C2A633',fb:'https://cdn.simpleicons.org/dogecoin/C2A633'}
 ];
 const GIFTS=[
- {n:'Xbox',s:'Gift Card',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi0F970IiV0DnbYnqn6V4Z7nae_4PiavC3NwPV-op4Ig&s=10'},
- {n:'Netflix',s:'Gift Card',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmhUE_8xkGUMWTT3C0C_rKOVW_WPNN0En4C-xMa0GBSg&s=10'},
- {n:'Steam',s:'Gift Card',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6CN-Homp1tqvX7sD0oMOisvsGLNz_X1oLu72l070OtQ&s=10'},
- {n:'PlayStation',s:'PSN',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWBLMVtJbN3GnGkwD5_XoxA_9th_LAUhZl53A00B3xVw&s=10'},
- {n:'Apple',s:'iTunes',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwOEVpbAQ8EmpeNVT1xfBCEwfCuBqREOqUEBReFj_aPw&s=10'},
- {n:'Nintendo',s:'eShop',u:'https://cdn.simpleicons.org/nintendoswitch/E60012'},
- {n:'Fortnite V-Bucks',s:'Gift Card',u:'https://cdn.simpleicons.org/fortnite/5B8CFF'},
- {n:'Roblox / Robux',s:'Gift Card',u:'https://cdn.simpleicons.org/roblox/E2231A'}
+ {n:'Xbox',s:'Gift Card',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTi0F970IiV0DnbYnqn6V4Z7nae_4PiavC3NwPV-op4Ig&s=10',fb:'https://cdn.simpleicons.org/xbox/107C10'},
+ {n:'Netflix',s:'Gift Card',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmhUE_8xkGUMWTT3C0C_rKOVW_WPNN0En4C-xMa0GBSg&s=10',fb:'https://cdn.simpleicons.org/netflix/E50914'},
+ {n:'Steam',s:'Gift Card',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ6CN-Homp1tqvX7sD0oMOisvsGLNz_X1oLu72l070OtQ&s=10',fb:'https://cdn.simpleicons.org/steam/66C0F4'},
+ {n:'PlayStation',s:'PSN',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWBLMVtJbN3GnGkwD5_XoxA_9th_LAUhZl53A00B3xVw&s=10',fb:'https://cdn.simpleicons.org/playstation/0070D1'},
+ {n:'Apple',s:'iTunes',u:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwOEVpbAQ8EmpeNVT1xfBCEwfCuBqREOqUEBReFj_aPw&s=10',fb:'https://cdn.simpleicons.org/apple/FFFFFF'},
+ {n:'Nintendo',s:'eShop',u:'https://cdn.simpleicons.org/nintendoswitch/E60012',fb:'https://cdn.simpleicons.org/nintendoswitch/E60012'},
+ {n:'Fortnite V-Bucks',s:'Gift Card',u:'https://cdn.simpleicons.org/fortnite/5B8CFF',fb:'https://cdn.simpleicons.org/fortnite/5B8CFF'},
+ {n:'Roblox / Robux',s:'Gift Card',u:'https://cdn.simpleicons.org/roblox/E2231A',fb:'https://cdn.simpleicons.org/roblox/E2231A'}
 ];
-const payH=a=>a.map(p=>`<div class="pcard"><div class="pico"><img src="${p.u}" alt="${p.n}" referrerpolicy="no-referrer" onerror="this.style.display='none'"></div><div class="pn">${p.n}</div><div class="ps">${p.s}</div></div>`).join('');
+const payH=a=>a.map(p=>`<div class="pcard"><div class="pico"><img src="${p.u}" alt="${p.n}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${p.fb}'"></div><div class="pn">${p.n}</div><div class="ps">${p.s}</div></div>`).join('');
 document.getElementById('cGrid').innerHTML=payH(CRYPTO);
 document.getElementById('gGrid').innerHTML=payH(GIFTS);
 
@@ -365,7 +390,8 @@ document.getElementById('vFeed').innerHTML=VOUCHES.map(v=>`
  <div><span class="vu" style="color:${v.c}">${v.u}</span>${v.tag?`<span class="vtag ${v.tc}">${v.tag}</span>`:''}<span class="vt">${v.t}</span></div>
  <div class="vtxt">${v.m}</div>
  <div class="vrx">${v.rx.map(r=>`<span class="vr">${r}</span>`).join('')}</div></div></div>`).join('');
-  const CATS=[['all','All stock'],['boosting','Social Boosting'],['bots','Bot Development'],['giftcards','Gift Cards'],['games','Games'],['vpn','VPNs']];
+
+const CATS=[['all','All stock'],['boosting','Social Boosting'],['bots','Bot Development'],['giftcards','Gift Cards'],['games','Games'],['vpn','VPNs']];
 const FB_BOOST=svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#FF73FA" d="M32 5l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/></svg>');
 const FB_BOT=svg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="10" y="18" width="44" height="30" rx="8" fill="#0B2146" stroke="#56BEFF" stroke-width="4"/><circle cx="23" cy="33" r="4" fill="#3EE6FF"/><circle cx="41" cy="33" r="4" fill="#3EE6FF"/></svg>');
 
@@ -407,7 +433,10 @@ function rCats(){
 function rGrid(){
  let L=P.filter(p=>(cat==='all'||p.k===cat)&&(!qry||(p.n+' '+p.d+' '+p.k).toLowerCase().includes(qry)));
  L.sort((a,b)=>b.p-a.p);
- if(!L.length){$('grid').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);border:1px dashed var(--line);border-radius:16px">No stock found. <a href="'+DC+'" style="color:var(--cyan);font-weight:700">Open a ticket</a></div>';return}
+ if(!L.length){
+   $('grid').innerHTML='<div style="grid-column:1/-1;text-align:center;padding:36px;color:var(--muted);border:1px dashed var(--line);border-radius:16px">No stock found. <a href="'+DC+'" style="color:var(--cyan);font-weight:700">Open a ticket</a></div>';
+   return;
+ }
  $('grid').innerHTML=L.map(p=>{
   let i=sel[p.id]??0,t=p.t[i],lab=(CATS.find(c=>c[0]===p.k)||[])[1]||p.k;
   return `<article class="card" data-id="${p.id}">
@@ -423,33 +452,68 @@ function rGrid(){
 }
 $('grid').addEventListener('click',e=>{
  const tb=e.target.closest('.tier');
- if(tb){let c=tb.closest('.card'),id=c.dataset.id,i=+tb.dataset.t,p=P.find(x=>x.id===id);sel[id]=i;c.querySelectorAll('.tier').forEach(b=>b.classList.toggle('on',b===tb));let t=p.t[i];c.querySelector('[data-pr]').textContent=t[1]===0?'Price in ticket':'$'+t[1].toFixed(2);return}
- const ab=e.target.closest('[data-a]');if(ab)add(ab.dataset.a);
+ if(tb){
+   let c=tb.closest('.card'),id=c.dataset.id,i=+tb.dataset.t,p=P.find(x=>x.id===id);
+   sel[id]=i;
+   c.querySelectorAll('.tier').forEach(b=>b.classList.toggle('on',b===tb));
+   let t=p.t[i];
+   c.querySelector('[data-pr]').textContent=t[1]===0?'Price in ticket':'$'+t[1].toFixed(2);
+   return;
+ }
+ const ab=e.target.closest('[data-a]');
+ if(ab)add(ab.dataset.a);
 });
 function add(id){
  let p=P.find(x=>x.id===id),i=sel[id]??0,t=p.t[i];
- if(t[1]===0){toast('Opening ticket…');cp('NORVA STORE QUOTE\nItem: '+p.n);window.open(DC,'_blank');return}
- let k=id+'__'+i;cart.has(k)?cart.get(k).q++:cart.set(k,{id,i,q:1});
- toast('Added '+p.n+' ('+t[0]+')');openModal();
+ if(t[1]===0){
+   toast('Opening ticket…');
+   cp('NORVA STORE QUOTE\nItem: '+p.n);
+   window.open(DC,'_blank');
+   return;
+ }
+ let k=id+'__'+i;
+ cart.has(k)?cart.get(k).q++:cart.set(k,{id,i,q:1});
+ toast('Added '+p.n+' ('+t[0]+')');
+ openModal();
 }
 function openModal(){
- if(!cart.size){$('mBody').innerHTML='<h3 style="margin:0 0 8px;font-family:Outfit">Order Tray</h3><p style="color:var(--muted);font-size:12.5px">Pick a pack and click Order ⚡ to add items.</p>';$('modal').classList.add('on');return}
+ if(!cart.size){
+   $('mBody').innerHTML='<h3 style="margin:0 0 8px;font-family:Outfit">Order Tray</h3><p style="color:var(--muted);font-size:12.5px">Pick a pack and click Order ⚡ to add items.</p>';
+   $('modal').classList.add('on');
+   return;
+ }
  let s=0,h='<h3 style="margin:0 0 12px;font-family:Outfit">Your Order</h3>';
- cart.forEach((v,k)=>{let p=P.find(x=>x.id===v.id),t=p.t[v.i];s+=t[1]*v.q;h+=`<div class="tline" data-k="${k}"><div><b>${p.n}</b><small>${t[0]} · $${t[1].toFixed(2)} each</small></div><div style="text-align:right"><b style="color:var(--cyan);font-family:'JetBrains Mono'">$${(t[1]*v.q).toFixed(2)}</b><div style="margin-top:4px"><button class="qbtn" data-q="-1">−</button> ${v.q} <button class="qbtn" data-q="1">+</button></div></div></div>`});
+ cart.forEach((v,k)=>{
+   let p=P.find(x=>x.id===v.id),t=p.t[v.i];
+   s+=t[1]*v.q;
+   h+=`<div class="tline" data-k="${k}"><div><b>${p.n}</b><small>${t[0]} · $${t[1].toFixed(2)} each</small></div><div style="text-align:right"><b style="color:var(--cyan);font-family:'JetBrains Mono'">$${(t[1]*v.q).toFixed(2)}</b><div style="margin-top:4px"><button class="qbtn" data-q="-1">−</button> ${v.q} <button class="qbtn" data-q="1">+</button></div></div></div>`;
+ });
  h+=`<div style="display:flex;justify-content:space-between;padding:8px 0;font-weight:800">Total <span style="font-family:'JetBrains Mono';color:var(--cyan);font-size:17px">$${s.toFixed(2)}</span></div>
  <label class="fld">Discord username / ID<input id="du" placeholder="username or ID"></label>
  <label class="fld">Payment<select id="pm"><option>Bitcoin (BTC)</option><option>Litecoin (LTC)</option><option>Ethereum (ETH)</option><option>Solana (SOL)</option><option>Tron (TRX)</option><option>BNB (BSC)</option><option>XRP</option><option>Dogecoin (DOGE)</option><option>Xbox Gift Card</option><option>Netflix Gift Card</option><option>Steam Gift Card</option><option>PlayStation Gift Card</option><option>Apple Gift Card</option><option>Nintendo eShop</option><option>Fortnite V-Bucks</option><option>Roblox / Robux</option></select></label>
  <button class="blue-btn" id="mk" style="width:100%;padding:12px">Generate Ticket Message</button>`;
- $('mBody').innerHTML=h;$('modal').classList.add('on');
- $('mBody').querySelectorAll('.tline').forEach(el=>el.onclick=e=>{let q=e.target.closest('[data-q]');if(!q)return;let v=cart.get(el.dataset.k);v.q+=+q.dataset.q;if(v.q<=0)cart.delete(el.dataset.k);openModal()});
+ $('mBody').innerHTML=h;
+ $('modal').classList.add('on');
+ $('mBody').querySelectorAll('.tline').forEach(el=>el.onclick=e=>{
+   let q=e.target.closest('[data-q]');
+   if(!q)return;
+   let v=cart.get(el.dataset.k);
+   v.q+=+q.dataset.q;
+   if(v.q<=0)cart.delete(el.dataset.k);
+   openModal();
+ });
  $('mk').onclick=()=>{
-  let u=$('du').value.trim();if(!u){$('du').style.borderColor='#f06262';return}
-  let pay=$('pm').value,oid='NVR-'+Math.floor(10000+Math.random()*89999),ls=[];
-  cart.forEach(v=>{let p=P.find(x=>x.id===v.id),t=p.t[v.i];ls.push('• '+v.q+'x '+p.n+' ('+t[0]+') — $'+(t[1]*v.q).toFixed(2))});
-  let txt='NORVA STORE ORDER\nID: '+oid+'\nDiscord: '+u+'\nPayment: '+pay+'\n──────────\n'+ls.join('\n')+'\n──────────\nTotal: $'+s.toFixed(2);
-  cp(txt);
-  $('mBody').innerHTML=`<h3 style="margin:0 0 6px;font-family:Outfit">Order Ready</h3><p style="font-size:12px;color:var(--muted)">ID: ${oid}</p><pre style="background:#040914;border:1px solid var(--line);border-radius:9px;padding:10px;font:11px 'JetBrains Mono';white-space:pre-wrap;color:#cfe0ff">${txt}</pre><button class="blue-btn" id="cp2" style="width:100%;padding:11px">Copy Order Text</button><a class="blue-btn" href="${DC}" target="_blank" style="width:100%;padding:11px;margin-top:7px;background:#5865F2;color:#fff;box-shadow:none">Open Discord Ticket →</a>`;
-  $('cp2').onclick=()=>{cp(txt);$('cp2').textContent='Copied'};
+   let u=$('du').value.trim();
+   if(!u){$('du').style.borderColor='#f06262';return}
+   let pay=$('pm').value,oid='NVR-'+Math.floor(10000+Math.random()*89999),ls=[];
+   cart.forEach(v=>{
+     let p=P.find(x=>x.id===v.id),t=p.t[v.i];
+     ls.push('• '+v.q+'x '+p.n+' ('+t[0]+') — $'+(t[1]*v.q).toFixed(2));
+   });
+   let txt='NORVA STORE ORDER\nID: '+oid+'\nDiscord: '+u+'\nPayment: '+pay+'\n──────────\n'+ls.join('\n')+'\n──────────\nTotal: $'+s.toFixed(2);
+   cp(txt);
+   $('mBody').innerHTML=`<h3 style="margin:0 0 6px;font-family:Outfit">Order Ready</h3><p style="font-size:12px;color:var(--muted)">ID: ${oid}</p><pre style="background:#040914;border:1px solid var(--line);border-radius:9px;padding:10px;font:11px 'JetBrains Mono';white-space:pre-wrap;color:#cfe0ff">${txt}</pre><button class="blue-btn" id="cp2" style="width:100%;padding:11px">Copy Order Text</button><a class="blue-btn" href="${DC}" target="_blank" style="width:100%;padding:11px;margin-top:7px;background:#5865F2;color:#fff;box-shadow:none">Open Discord Ticket →</a>`;
+   $('cp2').onclick=()=>{cp(txt);$('cp2').textContent='Copied'};
  };
 }
 $('mx').onclick=()=>$('modal').classList.remove('on');
